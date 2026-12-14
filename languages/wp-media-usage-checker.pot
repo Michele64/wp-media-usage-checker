@@ -1,0 +1,500 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-media-usage-checker\n"
+"Last-Translator: Michele Chesi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s of %2$s selected"
+msgstr ""
+
+msgid "%s entries"
+msgstr ""
+
+msgid "%s requests from the site itself – usage may not have been detected"
+msgstr ""
+
+msgid "%s was already imported and skipped."
+msgstr ""
+
+msgid "(%d non-movable skipped)"
+msgstr ""
+
+msgid "(Enfold)"
+msgstr ""
+
+msgid "(no title)"
+msgstr ""
+
+msgid "+ %s bot requests"
+msgstr ""
+
+msgid "Access date and automatic cleanup"
+msgstr ""
+
+msgid "Access date only (atime)"
+msgstr ""
+
+msgid "Access log (optional)"
+msgstr ""
+
+msgid "Access log: period %1$s, %2$s lines from %3$s file(s)"
+msgstr ""
+
+msgid "Access times appear to be updated on this server."
+msgstr ""
+
+msgid "Access:"
+msgstr ""
+
+msgid "Adds “mvp-quarantine” to the uploads exclusion list. Note: files in quarantine are then not included in new backups. If you still want them backed up, leave the box unchecked until after the final deletion."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All unattached"
+msgstr ""
+
+msgid "Already in quarantine."
+msgstr ""
+
+msgid "An automatic scan is currently running (it continues in the background)."
+msgstr ""
+
+msgid "Analyse log"
+msgstr ""
+
+msgid "Audio"
+msgstr ""
+
+msgid "Automatically move to quarantine on a schedule (without confirmation)"
+msgstr ""
+
+msgid "Backups (UpdraftPlus)"
+msgstr ""
+
+msgid "Candidates"
+msgstr ""
+
+msgid "Cannot be moved and not counted as candidates: %1$d duplicates of media in use, %2$d entries without a file."
+msgstr ""
+
+msgid "Cannot be moved: nothing is left on the server."
+msgstr ""
+
+msgid "Cannot be moved: the file is needed by an item in use."
+msgstr ""
+
+msgid "Cannot delete: this medium is neither a duplicate of an item in use nor missing its file."
+msgstr ""
+
+msgid "Category/term:"
+msgstr ""
+
+msgid "Connection problem, retrying …"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Content (filtered)"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date basis"
+msgstr ""
+
+msgid "Defines when a medium counts as “not accessed for a long time”. The “Access” filter in the results list uses this threshold. Combined with “No match found”, all unused and old media can be moved to quarantine at once."
+msgstr ""
+
+msgid "Delete ALL entries that cannot be moved (duplicates and entries without a file) from the media library? Shared files are kept. The entries themselves are removed permanently."
+msgstr ""
+
+msgid "Delete entries that cannot be moved"
+msgstr ""
+
+msgid "Delete entry only"
+msgstr ""
+
+msgid "Delete only the entry in the media library? For duplicates, the shared file is kept; for missing files there is nothing to lose. The entry itself is removed permanently."
+msgstr ""
+
+msgid "Delete selection permanently"
+msgstr ""
+
+msgid "Deletion failed."
+msgstr ""
+
+msgid "Discard log data"
+msgstr ""
+
+msgid "Discard results"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Done: %1$s lines read, %2$s accesses to uploads found."
+msgstr ""
+
+msgid "Done: %1$s, failed: %2$s"
+msgstr ""
+
+msgid "Duplicate of #%d"
+msgstr ""
+
+msgid "Each run rescans the media library (strict mode) and only moves media with no match found whose last access is older than the threshold. Nothing is ever permanently deleted. Results of a manual scan are overwritten in the process."
+msgstr ""
+
+msgid "Enfold detected: layout builder data (shortcodes and meta) as well as the Enfold theme options are scanned too."
+msgstr ""
+
+msgid "Error while analysing the log:"
+msgstr ""
+
+msgid "Excerpt"
+msgstr ""
+
+msgid "Exclude quarantine folder from UpdraftPlus backups"
+msgstr ""
+
+msgid "Export CSV"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "File could not be moved (check permissions)."
+msgstr ""
+
+msgid "File missing"
+msgstr ""
+
+msgid "Files are only changed on an explicit click: first into quarantine (restorable), and only then deleted permanently."
+msgstr ""
+
+msgid "Finishing …"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Important: “No match found” is only a hint, not proof. Not detected are, for example, references from theme files, external sites, newsletters or files on the server. Always create a backup before deleting."
+msgstr ""
+
+msgid "In quarantine"
+msgstr ""
+
+msgid "In use"
+msgstr ""
+
+msgid "Include revisions (more thorough, but slower)"
+msgstr ""
+
+msgid "Insufficient permissions."
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Last access"
+msgstr ""
+
+msgid "Last access older than the threshold"
+msgstr ""
+
+msgid "Last access within the threshold"
+msgstr ""
+
+msgid "Last automatic run: %1$s – error: %2$s"
+msgstr ""
+
+msgid "Last automatic run: %1$s – moved: %2$d, failed: %3$d"
+msgstr ""
+
+msgid "Last requested"
+msgstr ""
+
+msgid "Lists unattached media and shows where they are used anyway (content, meta, options, Enfold). The scan is read-only; files can optionally be moved to quarantine, also automatically when the last access is more than X months ago; an access log shows whether media are still requested."
+msgstr ""
+
+msgid "Loading …"
+msgstr ""
+
+msgid "Matches"
+msgstr ""
+
+msgid "Max. files per run"
+msgstr ""
+
+msgid "Media Usage Checker"
+msgstr ""
+
+msgid "Media Usage Checker, version %s"
+msgstr ""
+
+msgid "Meta:"
+msgstr ""
+
+msgid "Modification date only (mtime)"
+msgstr ""
+
+msgid "Move selection to quarantine"
+msgstr ""
+
+msgid "Move the selected files to quarantine? They will no longer be accessible in the media library, but can be restored."
+msgstr ""
+
+msgid "Newest value of access and modification date"
+msgstr ""
+
+msgid "No entries found."
+msgstr ""
+
+msgid "No files found on the server (expected: %s)."
+msgstr ""
+
+msgid "No match found"
+msgstr ""
+
+msgid "No match found (candidates)"
+msgstr ""
+
+msgid "Not a candidate (in use, attached or not in the scan)."
+msgstr ""
+
+msgid "Not a media item."
+msgstr ""
+
+msgid "Not all files could be restored (target path occupied or permissions missing)."
+msgstr ""
+
+msgid "Not in quarantine."
+msgstr ""
+
+msgid "Note: Backups, virus scanners or sync tools read files and can update the access date. A CDN or cache serves files without the origin server reading them – then files look older than they are."
+msgstr ""
+
+msgid "Note: for almost all sampled files the access date is not newer than the modification date. This suggests your server does not update access times (noatime) or the files were never served. In that case, better choose “Upload date” or “Modification date” as the basis."
+msgstr ""
+
+msgid "Option:"
+msgstr ""
+
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+msgid "Permanently delete the selected media? This cannot be undone."
+msgstr ""
+
+msgid "Please select entries first."
+msgstr ""
+
+msgid "Please select one or more log files first."
+msgstr ""
+
+msgid "Post #%d (no longer exists)"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Quarantine size"
+msgstr ""
+
+msgid "Reading %1$s: %2$s lines …"
+msgstr ""
+
+msgid "Reading unattached media …"
+msgstr ""
+
+msgid "Really discard the saved scan results?"
+msgstr ""
+
+msgid "Really discard the stored log counters?"
+msgstr ""
+
+msgid "Referrer"
+msgstr ""
+
+msgid "Requests"
+msgstr ""
+
+msgid "Requests (bots)"
+msgstr ""
+
+msgid "Requests (excluding bots)"
+msgstr ""
+
+msgid "Requests:"
+msgstr ""
+
+msgid "Restore selection"
+msgstr ""
+
+msgid "Restore the selected files from quarantine?"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Scan"
+msgstr ""
+
+msgid "Scan again"
+msgstr ""
+
+msgid "Scan complete."
+msgstr ""
+
+msgid "Scan failed. Please try again."
+msgstr ""
+
+msgid "Scan from %s"
+msgstr ""
+
+msgid "Scan running …"
+msgstr ""
+
+msgid "Scanning category and term metadata …"
+msgstr ""
+
+msgid "Scanning options and theme settings …"
+msgstr ""
+
+msgid "Scanning post metadata (e.g. Enfold Layout Builder) …"
+msgstr ""
+
+msgid "Scanning posts, pages and layouts …"
+msgstr ""
+
+msgid "Scanning user metadata …"
+msgstr ""
+
+msgid "Search:"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Show:"
+msgstr ""
+
+msgid "Shows whether media are still being requested, e.g. by podcast apps or external sites. Download log files (.log, .txt, .gz) from your host and select them here. The analysis runs in the browser; only counters per medium are stored – no IP addresses and no user agents."
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Size of candidates (original files)"
+msgstr ""
+
+msgid "Start scan"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status and matches"
+msgstr ""
+
+msgid "Still in use"
+msgstr ""
+
+msgid "Strict mode: treat every number in metadata and options as a possible media ID (more matches, more false alarms)"
+msgstr ""
+
+msgid "The longer the period (several months), the more meaningful. No requests within a few days prove nothing."
+msgstr ""
+
+msgid "The newest value across the original and all image sizes is used."
+msgstr ""
+
+msgid "The quarantine folder is now excluded from UpdraftPlus backups."
+msgstr ""
+
+msgid "The quarantine folder is part of the UpdraftPlus backups again."
+msgstr ""
+
+msgid "The same file is also used by media item #%d (attached or in use)."
+msgstr ""
+
+msgid "The scan is read-only. It lists all media files that are not attached to a post (“unattached”) and shows where they are still being used."
+msgstr ""
+
+msgid "This browser cannot decompress .gz files. Please extract the file first."
+msgstr ""
+
+msgid "Threshold (months)"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Title or file name"
+msgstr ""
+
+msgid "Total unattached"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Type:"
+msgstr ""
+
+msgid "Upload date (database)"
+msgstr ""
+
+msgid "Usage Checker"
+msgstr ""
+
+msgid "User:"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "Warning: according to the access log, at least one selected medium was still requested. Move to quarantine anyway?"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "With requests"
+msgstr ""
+
+msgid "Without requests"
+msgstr ""
+
+msgid "last %s"
+msgstr ""
+
+msgid "no referrer"
+msgstr ""
+
+msgid "no referrer (direct/app)"
+msgstr ""
+
+msgid "own site"
+msgstr ""
+
+msgid "since %s"
+msgstr ""
+
+msgid "… and more matches"
+msgstr ""

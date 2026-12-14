@@ -1,0 +1,261 @@
+/* Media Usage Checker – admin styles */
+.mvp-wrap .mvp-version {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 400;
+	color: #50575e;
+	background: #f0f0f1;
+	border-radius: 10px;
+	vertical-align: middle;
+}
+
+.mvp-box {
+	max-width: 1200px;
+	margin: 16px 0;
+	padding: 4px 20px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.mvp-progress__bar {
+	height: 14px;
+	background: #f0f0f1;
+	border-radius: 7px;
+	overflow: hidden;
+}
+
+.mvp-progress__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: #2271b1;
+	transition: width .3s ease;
+}
+
+.mvp-progress__label {
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.mvp-cards {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.mvp-card {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 10px 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.mvp-card strong {
+	display: block;
+	font-size: 22px;
+	line-height: 1.3;
+}
+
+.mvp-card span {
+	display: block;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+/* Auf schmalen Bildschirmen dürfen die Kacheln umbrechen. */
+@media (max-width: 960px) {
+	.mvp-cards {
+		flex-wrap: wrap;
+	}
+
+	.mvp-card {
+		flex: 1 1 140px;
+	}
+}
+
+.mvp-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin: 14px 0;
+}
+
+.mvp-table .mvp-col-thumb {
+	width: 70px;
+}
+
+.mvp-table td img {
+	max-width: 60px;
+	height: auto;
+	vertical-align: middle;
+}
+
+.mvp-table code {
+	word-break: break-all;
+}
+
+.mvp-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 600;
+	border-radius: 10px;
+}
+
+.mvp-badge--unused {
+	color: #8a2424;
+	background: #fcf0f1;
+}
+
+.mvp-badge--used {
+	color: #00450c;
+	background: #edfaef;
+}
+
+.mvp-badge--quarantine {
+	color: #614200;
+	background: #fcf9e8;
+}
+
+.mvp-bulk {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+}
+
+.mvp-table .mvp-col-cb {
+	width: 28px;
+}
+
+.mvp-table[data-filter="used"] .mvp-col-cb,
+.mvp-table[data-filter="all"] .mvp-col-cb {
+	display: none;
+}
+
+.mvp-refs {
+	margin: 6px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.mvp-pager {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.mvp-footer {
+	color: #787c82;
+	font-size: 12px;
+}
+
+.mvp-table td.mvp-missing {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+/* Sortierbare Spaltenköpfe (ab 1.2.0) */
+.mvp-table th.mvp-sortable {
+	padding: 0;
+}
+
+.mvp-table .mvp-sort {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	padding: 8px 10px;
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.mvp-table .mvp-sort:hover,
+.mvp-table .mvp-sort:focus {
+	color: #2271b1;
+}
+
+.mvp-table .mvp-sort::after {
+	content: "\2195";
+	font-size: 12px;
+	opacity: .35;
+}
+
+.mvp-table .mvp-sorted-asc .mvp-sort::after {
+	content: "\25B2";
+	opacity: 1;
+}
+
+.mvp-table .mvp-sorted-desc .mvp-sort::after {
+	content: "\25BC";
+	opacity: 1;
+}
+
+/* Access-Log (ab 1.3.0) */
+.mvp-logbox {
+	margin: 12px 0 16px;
+	padding: 10px 14px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.mvp-logbox h3 {
+	margin: 0 0 6px;
+}
+
+.mvp-logbox input[type="file"] {
+	max-width: 100%;
+}
+
+.mvp-col-hits {
+	min-width: 140px;
+}
+
+.mvp-hits {
+	font-weight: 600;
+}
+
+.mvp-hits--none {
+	color: #646970;
+	font-weight: 400;
+}
+
+.mvp-ownwarn {
+	color: #b32d2e;
+	font-size: 12px;
+}
+
+/* Zugriffsdatum (seit 1.5.0) */
+.mvp-old { color: #b32d2e; font-weight: 600; }
+.mvp-recent { color: #1d2327; }
+.mvp-col-access { white-space: nowrap; }
+#mvp-access-box label { margin-right: 1.2em; }
+
+.mvp-badge--blocked {
+	background: #fcf0d4;
+	color: #6b4a00;
+}
+.mvp-drop {
+	margin-top: 4px;
+	cursor: pointer;
+}
+.mvp-cb[disabled] {
+	opacity: .4;
+}

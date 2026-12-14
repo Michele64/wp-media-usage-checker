@@ -1,0 +1,11 @@
+# Release helpers and docs stay in the repository but are not part of the release ZIP.
+release.sh                         export-ignore
+README.md                          export-ignore
+wp-media-usage-checker.md          export-ignore
+.gitattributes                     export-ignore
+.gitignore                         export-ignore
+languages/*.po                     export-ignore
+languages/*.pot                    export-ignore
+*.mo binary
+*.sh text eol=lf
+*.php text eol=lf

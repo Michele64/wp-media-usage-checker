@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-media-usage-checker\n"
+"Last-Translator: Michele Chesi\n"
+"Language: da_DK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s of %2$s selected"
+msgstr "%1$s af %2$s valgt"
+
+msgid "%s entries"
+msgstr "%s poster"
+
+msgid "%s requests from the site itself – usage may not have been detected"
+msgstr "%s hentninger fra siden selv – brug muligvis ikke registreret"
+
+msgid "%s was already imported and skipped."
+msgstr "%s er allerede importeret og blev sprunget over."
+
+msgid "(%d non-movable skipped)"
+msgstr "(%d ikke-flytbare sprunget over)"
+
+msgid "(Enfold)"
+msgstr "(Enfold)"
+
+msgid "(no title)"
+msgstr "(uden titel)"
+
+msgid "+ %s bot requests"
+msgstr "+ %s bot-hentninger"
+
+msgid "Access date and automatic cleanup"
+msgstr "Adgangsdato og automatisk oprydning"
+
+msgid "Access date only (atime)"
+msgstr "Kun adgangsdato (atime)"
+
+msgid "Access log (optional)"
+msgstr "Adgangslog (valgfri)"
+
+msgid "Access log: period %1$s, %2$s lines from %3$s file(s)"
+msgstr "Adgangslog: periode %1$s, %2$s linjer fra %3$s fil(er)"
+
+msgid "Access times appear to be updated on this server."
+msgstr "Adgangstider ser ud til at blive opdateret på denne server."
+
+msgid "Access:"
+msgstr "Adgang:"
+
+msgid "Adds “mvp-quarantine” to the uploads exclusion list. Note: files in quarantine are then not included in new backups. If you still want them backed up, leave the box unchecked until after the final deletion."
+msgstr "Tilføjer “mvp-quarantine” til udelukkelseslisten for uploads. Bemærk: Filer i karantæne er så ikke med i nye sikkerhedskopier. Hvis de stadig skal sikkerhedskopieres, så lad feltet være uafkrydset indtil endelig sletning."
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All unattached"
+msgstr "Alle ikke-tilknyttede"
+
+msgid "Already in quarantine."
+msgstr "Allerede i karantæne."
+
+msgid "An automatic scan is currently running (it continues in the background)."
+msgstr "En automatisk scanning kører i øjeblikket (fortsætter i baggrunden)."
+
+msgid "Analyse log"
+msgstr "Analysér log"
+
+msgid "Audio"
+msgstr "Lyd"
+
+msgid "Automatically move to quarantine on a schedule (without confirmation)"
+msgstr "Flyt automatisk til karantæne med jævne mellemrum (uden bekræftelse)"
+
+msgid "Backups (UpdraftPlus)"
+msgstr "Sikkerhedskopier (UpdraftPlus)"
+
+msgid "Candidates"
+msgstr "Kandidater"
+
+msgid "Cannot be moved and not counted as candidates: %1$d duplicates of media in use, %2$d entries without a file."
+msgstr "Kan ikke flyttes og tælles ikke som kandidater: %1$d dubletter af anvendte medier, %2$d poster uden fil."
+
+msgid "Cannot be moved: nothing is left on the server."
+msgstr "Kan ikke flyttes: Der ligger ikke længere noget på serveren."
+
+msgid "Cannot be moved: the file is needed by an item in use."
+msgstr "Kan ikke flyttes: Filen bruges af et anvendt element."
+
+msgid "Cannot delete: this medium is neither a duplicate of an item in use nor missing its file."
+msgstr "Kan ikke slettes: Mediet er hverken en dublet af et anvendt element eller uden fil."
+
+msgid "Category/term:"
+msgstr "Kategori/term:"
+
+msgid "Connection problem, retrying …"
+msgstr "Forbindelsesproblem, prøver igen …"
+
+msgid "Content"
+msgstr "Indhold"
+
+msgid "Content (filtered)"
+msgstr "Indhold (filtreret)"
+
+msgid "Daily"
+msgstr "Dagligt"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Date basis"
+msgstr "Datogrundlag"
+
+msgid "Defines when a medium counts as “not accessed for a long time”. The “Access” filter in the results list uses this threshold. Combined with “No match found”, all unused and old media can be moved to quarantine at once."
+msgstr "Fastlægger, hvornår et medie anses som „længe ikke hentet“. Filteret „Adgang“ i resultatlisten bruger denne grænse. Sammen med „Ingen henvisning fundet“ kan alle ubrugte og gamle medier flyttes til karantæne på én gang."
+
+msgid "Delete ALL entries that cannot be moved (duplicates and entries without a file) from the media library? Shared files are kept. The entries themselves are removed permanently."
+msgstr "Slet ALLE poster, der ikke kan flyttes (dubletter og poster uden fil), fra mediebiblioteket? Fælles filer bevares. Selve posterne fjernes permanent."
+
+msgid "Delete entries that cannot be moved"
+msgstr "Slet poster, der ikke kan flyttes"
+
+msgid "Delete entry only"
+msgstr "Slet kun posten"
+
+msgid "Delete only the entry in the media library? For duplicates, the shared file is kept; for missing files there is nothing to lose. The entry itself is removed permanently."
+msgstr "Slet kun posten i mediebiblioteket? Ved dubletter bevares den fælles fil; ved manglende filer er der intet at miste. Selve posten fjernes permanent."
+
+msgid "Delete selection permanently"
+msgstr "Slet markering permanent"
+
+msgid "Deletion failed."
+msgstr "Sletning mislykkedes."
+
+msgid "Discard log data"
+msgstr "Kassér logdata"
+
+msgid "Discard results"
+msgstr "Kassér resultater"
+
+msgid "Documents"
+msgstr "Dokumenter"
+
+msgid "Done: %1$s lines read, %2$s accesses to uploads found."
+msgstr "Færdig: %1$s linjer læst, %2$s adgange til uploads fundet."
+
+msgid "Done: %1$s, failed: %2$s"
+msgstr "Udført: %1$s, mislykkedes: %2$s"
+
+msgid "Duplicate of #%d"
+msgstr "Dublet af #%d"
+
+msgid "Each run rescans the media library (strict mode) and only moves media with no match found whose last access is older than the threshold. Nothing is ever permanently deleted. Results of a manual scan are overwritten in the process."
+msgstr "Hver kørsel scanner mediebiblioteket forfra (streng tilstand) og flytter kun medier uden fundne henvisninger, hvis seneste adgang er ældre end grænsen. Der slettes aldrig permanent. Resultaterne af en manuel scanning overskrives."
+
+msgid "Enfold detected: layout builder data (shortcodes and meta) as well as the Enfold theme options are scanned too."
+msgstr "Enfold registreret: Layout Builder-data (shortcodes og meta) samt Enfolds temaindstillinger gennemsøges også."
+
+msgid "Error while analysing the log:"
+msgstr "Fejl under analyse af loggen:"
+
+msgid "Excerpt"
+msgstr "Uddrag"
+
+msgid "Exclude quarantine folder from UpdraftPlus backups"
+msgstr "Udeluk karantænemappen fra UpdraftPlus-sikkerhedskopier"
+
+msgid "Export CSV"
+msgstr "Eksportér CSV"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "File could not be moved (check permissions)."
+msgstr "Filen kunne ikke flyttes (tjek rettigheder)."
+
+msgid "File missing"
+msgstr "Fil mangler"
+
+msgid "Files are only changed on an explicit click: first into quarantine (restorable), and only then deleted permanently."
+msgstr "Filer ændres kun ved et udtrykkeligt klik: først i karantæne (kan gendannes), og først derefter slettes de permanent."
+
+msgid "Finishing …"
+msgstr "Afslutter …"
+
+msgid "Images"
+msgstr "Billeder"
+
+msgid "Important: “No match found” is only a hint, not proof. Not detected are, for example, references from theme files, external sites, newsletters or files on the server. Always create a backup before deleting."
+msgstr "Vigtigt: “Ingen henvisning fundet” er kun et fingerpeg, ikke et bevis. Henvisninger fra fx temafiler, eksterne websteder, nyhedsbreve eller filer på serveren registreres ikke. Lav altid en sikkerhedskopi, før du sletter."
+
+msgid "In quarantine"
+msgstr "I karantæne"
+
+msgid "In use"
+msgstr "Anvendt"
+
+msgid "Include revisions (more thorough, but slower)"
+msgstr "Inkluder revisioner (mere grundigt, men langsommere)"
+
+msgid "Insufficient permissions."
+msgstr "Utilstrækkelige rettigheder."
+
+msgid "Invalid request."
+msgstr "Ugyldig anmodning."
+
+msgid "Last access"
+msgstr "Seneste adgang"
+
+msgid "Last access older than the threshold"
+msgstr "Seneste adgang ældre end grænsen"
+
+msgid "Last access within the threshold"
+msgstr "Seneste adgang inden for grænsen"
+
+msgid "Last automatic run: %1$s – error: %2$s"
+msgstr "Seneste automatiske kørsel: %1$s – fejl: %2$s"
+
+msgid "Last automatic run: %1$s – moved: %2$d, failed: %3$d"
+msgstr "Seneste automatiske kørsel: %1$s – flyttet: %2$d, mislykkedes: %3$d"
+
+msgid "Last requested"
+msgstr "Sidst hentet"
+
+msgid "Lists unattached media and shows where they are used anyway (content, meta, options, Enfold). The scan is read-only; files can optionally be moved to quarantine, also automatically when the last access is more than X months ago; an access log shows whether media are still requested."
+msgstr "Viser ikke-tilknyttede medier og hvor de alligevel bruges (indhold, meta, indstillinger, Enfold). Scanningen er skrivebeskyttet; filer kan valgfrit flyttes til karantæne, også automatisk, når sidste adgang ligger mere end X måneder tilbage; en adgangslog viser, om medier stadig hentes."
+
+msgid "Loading …"
+msgstr "Indlæser …"
+
+msgid "Matches"
+msgstr "Henvisninger"
+
+msgid "Max. files per run"
+msgstr "Maks. filer pr. kørsel"
+
+msgid "Media Usage Checker"
+msgstr "Medie-brugskontrol"
+
+msgid "Media Usage Checker, version %s"
+msgstr "Mediebrugskontrol, version %s"
+
+msgid "Meta:"
+msgstr "Meta:"
+
+msgid "Modification date only (mtime)"
+msgstr "Kun ændringsdato (mtime)"
+
+msgid "Move selection to quarantine"
+msgstr "Flyt markering til karantæne"
+
+msgid "Move the selected files to quarantine? They will no longer be accessible in the media library, but can be restored."
+msgstr "Flyt de valgte filer til karantæne? De er derefter ikke længere tilgængelige i mediebiblioteket, men kan gendannes."
+
+msgid "Newest value of access and modification date"
+msgstr "Nyeste værdi af adgangs- og ændringsdato"
+
+msgid "No entries found."
+msgstr "Ingen poster fundet."
+
+msgid "No files found on the server (expected: %s)."
+msgstr "Ingen filer fundet på serveren (forventet: %s)."
+
+msgid "No match found"
+msgstr "Ingen henvisning fundet"
+
+msgid "No match found (candidates)"
+msgstr "Ingen henvisning fundet (kandidater)"
+
+msgid "Not a candidate (in use, attached or not in the scan)."
+msgstr "Ikke en kandidat (i brug, tilknyttet eller ikke med i scanningen)."
+
+msgid "Not a media item."
+msgstr "Ikke et medieelement."
+
+msgid "Not all files could be restored (target path occupied or permissions missing)."
+msgstr "Ikke alle filer kunne gendannes (målstien er optaget, eller rettigheder mangler)."
+
+msgid "Not in quarantine."
+msgstr "Ikke i karantæne."
+
+msgid "Note: Backups, virus scanners or sync tools read files and can update the access date. A CDN or cache serves files without the origin server reading them – then files look older than they are."
+msgstr "Bemærk: Sikkerhedskopier, virusscannere eller synkronisering læser filer og kan opdatere adgangsdatoen. Et CDN eller en cache leverer filer uden at oprindelsesserveren læser dem – så virker filerne ældre, end de er."
+
+msgid "Note: for almost all sampled files the access date is not newer than the modification date. This suggests your server does not update access times (noatime) or the files were never served. In that case, better choose “Upload date” or “Modification date” as the basis."
+msgstr "Bemærk: For næsten alle stikprøvefiler er adgangsdatoen ikke nyere end ændringsdatoen. Det tyder på, at din server ikke opdaterer adgangstider (noatime), eller at filerne aldrig er blevet leveret. Vælg i så fald hellere „Uploaddato“ eller „Ændringsdato“ som grundlag."
+
+msgid "Option:"
+msgstr "Indstilling:"
+
+msgid "Page %1$s of %2$s"
+msgstr "Side %1$s af %2$s"
+
+msgid "Permanently delete the selected media? This cannot be undone."
+msgstr "Slet de valgte medier PERMANENT? Det kan ikke fortrydes."
+
+msgid "Please select entries first."
+msgstr "Vælg først nogle poster."
+
+msgid "Please select one or more log files first."
+msgstr "Vælg først en eller flere logfiler."
+
+msgid "Post #%d (no longer exists)"
+msgstr "Indlæg #%d (findes ikke længere)"
+
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+msgid "Quarantine size"
+msgstr "Størrelse på karantæne"
+
+msgid "Reading %1$s: %2$s lines …"
+msgstr "Læser %1$s: %2$s linjer …"
+
+msgid "Reading unattached media …"
+msgstr "Læser ikke-tilknyttede medier …"
+
+msgid "Really discard the saved scan results?"
+msgstr "Vil du virkelig kassere de gemte scanningsresultater?"
+
+msgid "Really discard the stored log counters?"
+msgstr "Skal de gemte logtællere virkelig kasseres?"
+
+msgid "Referrer"
+msgstr "Referrer"
+
+msgid "Requests"
+msgstr "Hentninger"
+
+msgid "Requests (bots)"
+msgstr "Hentninger (bots)"
+
+msgid "Requests (excluding bots)"
+msgstr "Hentninger (uden bots)"
+
+msgid "Requests:"
+msgstr "Hentninger:"
+
+msgid "Restore selection"
+msgstr "Gendan markering"
+
+msgid "Restore the selected files from quarantine?"
+msgstr "Gendan de valgte filer fra karantænen?"
+
+msgid "Result"
+msgstr "Resultat"
+
+msgid "Save settings"
+msgstr "Gem indstillinger"
+
+msgid "Scan"
+msgstr "Scanning"
+
+msgid "Scan again"
+msgstr "Scan igen"
+
+msgid "Scan complete."
+msgstr "Scanning fuldført."
+
+msgid "Scan failed. Please try again."
+msgstr "Fejl under scanning. Prøv igen."
+
+msgid "Scan from %s"
+msgstr "Scanning fra %s"
+
+msgid "Scan running …"
+msgstr "Scanning kører …"
+
+msgid "Scanning category and term metadata …"
+msgstr "Gennemsøger kategori- og term-metadata …"
+
+msgid "Scanning options and theme settings …"
+msgstr "Gennemsøger indstillinger og temaindstillinger …"
+
+msgid "Scanning post metadata (e.g. Enfold Layout Builder) …"
+msgstr "Gennemsøger indlægsmetadata (fx Enfold Layout Builder) …"
+
+msgid "Scanning posts, pages and layouts …"
+msgstr "Gennemsøger indlæg, sider og layouts …"
+
+msgid "Scanning user metadata …"
+msgstr "Gennemsøger brugermetadata …"
+
+msgid "Search:"
+msgstr "Søg:"
+
+msgid "Select all"
+msgstr "Vælg alle"
+
+msgid "Settings saved."
+msgstr "Indstillinger gemt."
+
+msgid "Show:"
+msgstr "Vis:"
+
+msgid "Shows whether media are still being requested, e.g. by podcast apps or external sites. Download log files (.log, .txt, .gz) from your host and select them here. The analysis runs in the browser; only counters per medium are stored – no IP addresses and no user agents."
+msgstr "Viser, om medier stadig hentes, f.eks. af podcast-apps eller eksterne sider. Download logfiler (.log, .txt, .gz) fra din hostingudbyder og vælg dem her. Analysen kører i browseren; kun tællere pr. medie gemmes – ingen IP-adresser og ingen user agents."
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Size of candidates (original files)"
+msgstr "Størrelse af kandidater (originalfiler)"
+
+msgid "Start scan"
+msgstr "Start scanning"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status and matches"
+msgstr "Status og henvisninger"
+
+msgid "Still in use"
+msgstr "Alligevel i brug"
+
+msgid "Strict mode: treat every number in metadata and options as a possible media ID (more matches, more false alarms)"
+msgstr "Streng tilstand: betragt ethvert tal i metadata og indstillinger som et muligt medie-ID (flere fund, flere falske alarmer)"
+
+msgid "The longer the period (several months), the more meaningful. No requests within a few days prove nothing."
+msgstr "Jo længere periode (flere måneder), jo mere sigende. Ingen hentninger på få dage beviser intet."
+
+msgid "The newest value across the original and all image sizes is used."
+msgstr "Den nyeste værdi på tværs af originalen og alle billedstørrelser bruges."
+
+msgid "The quarantine folder is now excluded from UpdraftPlus backups."
+msgstr "Karantænemappen er nu udelukket fra UpdraftPlus-sikkerhedskopier."
+
+msgid "The quarantine folder is part of the UpdraftPlus backups again."
+msgstr "Karantænemappen er igen en del af UpdraftPlus-sikkerhedskopierne."
+
+msgid "The same file is also used by media item #%d (attached or in use)."
+msgstr "Samme fil bruges også af medie #%d (tilknyttet eller i brug)."
+
+msgid "The scan is read-only. It lists all media files that are not attached to a post (“unattached”) and shows where they are still being used."
+msgstr "Scanningen er skrivebeskyttet. Den viser alle mediefiler, der ikke er knyttet til et indlæg (“ikke tilknyttet”), og hvor de alligevel stadig bruges."
+
+msgid "This browser cannot decompress .gz files. Please extract the file first."
+msgstr "Denne browser kan ikke udpakke .gz-filer. Udpak filen først."
+
+msgid "Threshold (months)"
+msgstr "Grænse (måneder)"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Title or file name"
+msgstr "Titel eller filnavn"
+
+msgid "Total unattached"
+msgstr "Ikke tilknyttet i alt"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Type:"
+msgstr "Type:"
+
+msgid "Upload date (database)"
+msgstr "Uploaddato (database)"
+
+msgid "Usage Checker"
+msgstr "Brugskontrol"
+
+msgid "User:"
+msgstr "Bruger:"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Warning: according to the access log, at least one selected medium was still requested. Move to quarantine anyway?"
+msgstr "Advarsel: ifølge adgangsloggen er mindst ét valgt medie stadig blevet hentet. Flyt alligevel i karantæne?"
+
+msgid "Weekly"
+msgstr "Ugentligt"
+
+msgid "With requests"
+msgstr "Med hentninger"
+
+msgid "Without requests"
+msgstr "Uden hentninger"
+
+msgid "last %s"
+msgstr "senest %s"
+
+msgid "no referrer"
+msgstr "ingen referrer"
+
+msgid "no referrer (direct/app)"
+msgstr "ingen referrer (direkte/app)"
+
+msgid "own site"
+msgstr "egen side"
+
+msgid "since %s"
+msgstr "siden %s"
+
+msgid "… and more matches"
+msgstr "… og flere henvisninger"
