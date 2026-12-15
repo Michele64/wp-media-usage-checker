@@ -4,7 +4,7 @@ Tags: medier, ubrugte medier, oprydning, mediebibliotek, karantæne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,12 @@ Viser alle medier, der ikke er knyttet til et indlæg, og hvor hver fil stadig b
 3. Hvis du opgraderer fra den gamle mappe medien-verwendungspruefer, skal du først deaktivere og slette den version; indstillinger og karantæne bevares.
 
 == Changelog ==
+
+= 1.8.2 =
+* Tilføjet oversættelser: spansk, portugisisk (Brasilien), hollandsk, polsk, japansk og kinesisk (forenklet).
+
+= 1.8.1 =
+* Tilføjet et link „Indstillinger“ i pluginlisten, der åbner plugin-siden.
 
 = 1.8.0 =
 * Automatiske opdateringer via GitHub-udgivelser (Plugin Update Checker 6.x) med lokaliseret „Se detaljer“-popup; engelsk er nu kildesproget (tysk, dansk, italiensk og fransk som oversættelser); visningsnavn „Media Usage Checker“; slug, mappe og tekstdomæne omdøbt til wp-media-usage-checker.

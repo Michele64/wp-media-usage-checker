@@ -4,7 +4,7 @@ Tags: media, media inutilizzati, pulizia, libreria multimediale, quarantena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,12 @@ Elenca tutti i media non allegati a un articolo e mostra dove ogni file viene an
 3. Se passi dalla vecchia cartella medien-verwendungspruefer, disattiva ed elimina prima quella versione; impostazioni e quarantena vengono mantenute.
 
 == Changelog ==
+
+= 1.8.2 =
+* Aggiunte traduzioni: spagnolo, portoghese (Brasile), olandese, polacco, giapponese e cinese (semplificato).
+
+= 1.8.1 =
+* Aggiunto il link «Impostazioni» nell'elenco dei plugin, che apre la pagina del plugin.
 
 = 1.8.0 =
 * Aggiornamenti automatici tramite release GitHub (Plugin Update Checker 6.x) con popup «Visualizza dettagli» localizzato; l'inglese è ora la lingua di origine (tedesco, danese, italiano e francese come traduzioni); nome visualizzato «Media Usage Checker»; slug, cartella e text domain rinominati in wp-media-usage-checker.

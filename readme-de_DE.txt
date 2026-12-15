@@ -4,7 +4,7 @@ Tags: medien, ungenutzte medien, aufräumen, mediathek, quarantäne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,12 @@ Listet alle Medien ohne Zuordnung zu einem Beitrag und zeigt pro Datei, wo sie t
 3. Beim Wechsel vom alten Ordner medien-verwendungspruefer die alte Version vorher deaktivieren und löschen; Einstellungen und Quarantäne bleiben erhalten.
 
 == Changelog ==
+
+= 1.8.2 =
+* Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht).
+
+= 1.8.1 =
+* Link „Einstellungen“ in der Pluginliste, der die Plugin-Seite öffnet.
 
 = 1.8.0 =
 * Automatische Updates über GitHub-Releases (Plugin Update Checker 6.x) mit lokalisiertem „Details ansehen“-Popup; Englisch ist jetzt die Quellsprache (Deutsch, Dänisch, Italienisch und Französisch als Übersetzungen); Anzeigename „Media Usage Checker“ (auf Deutsch „Medien-Verwendungsprüfer“); Slug, Ordner und Textdomain in wp-media-usage-checker umbenannt.

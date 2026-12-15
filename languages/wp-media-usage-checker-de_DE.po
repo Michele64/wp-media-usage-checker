@@ -389,6 +389,9 @@ msgstr "Suche:"
 msgid "Select all"
 msgstr "Alle auswählen"
 
+msgid "Settings"
+msgstr "Einstellungen"
+
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 

@@ -388,6 +388,9 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
+msgid "Settings"
+msgstr ""
+
 msgid "Settings saved."
 msgstr ""
 

@@ -1,6 +1,6 @@
 # Media Usage Checker
 
-**Version:** 1.8.0
+**Version:** 1.8.2
 
 WordPress plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Lists all media that are not attached to a post and shows **where each file is still used**. The **scan is strictly read-only**. Files are only changed on an explicit click: first into a **quarantine** (restorable), then optionally deleted permanently. Moving old, unused media can optionally run automatically (see “Access date”); nothing is ever deleted automatically.
 
@@ -62,7 +62,7 @@ The plugin checks this repository for new releases via the bundled [Plugin Updat
 
 ## Languages
 
-English (source), German, Danish, Italian, French (`languages/`).
+English (source), German, Danish, Italian, French, Spanish, Portuguese (Brazil), Dutch, Polish, Japanese, Chinese (`languages/`).
 
 ## Versioning
 

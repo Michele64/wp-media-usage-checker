@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-media-usage-checker\n"
+"Last-Translator: Michele Chesi\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s of %2$s selected"
+msgstr "%1$s de %2$s seleccionados"
+
+msgid "%s entries"
+msgstr "%s entradas"
+
+msgid "%s requests from the site itself – usage may not have been detected"
+msgstr "%s solicitudes del propio sitio: puede que no se haya detectado el uso"
+
+msgid "%s was already imported and skipped."
+msgstr "%s ya se importó y se omitió."
+
+msgid "(%d non-movable skipped)"
+msgstr "(%d no movibles omitidos)"
+
+msgid "(Enfold)"
+msgstr "(Enfold)"
+
+msgid "(no title)"
+msgstr "(sin título)"
+
+msgid "+ %s bot requests"
+msgstr "+ %s solicitudes de bots"
+
+msgid "Access date and automatic cleanup"
+msgstr "Fecha de acceso y limpieza automática"
+
+msgid "Access date only (atime)"
+msgstr "Solo fecha de acceso (atime)"
+
+msgid "Access log (optional)"
+msgstr "Registro de acceso (opcional)"
+
+msgid "Access log: period %1$s, %2$s lines from %3$s file(s)"
+msgstr "Registro de acceso: período %1$s, %2$s líneas de %3$s archivo(s)"
+
+msgid "Access times appear to be updated on this server."
+msgstr "Parece que en este servidor se actualizan las fechas de acceso."
+
+msgid "Access:"
+msgstr "Acceso:"
+
+msgid "Adds “mvp-quarantine” to the uploads exclusion list. Note: files in quarantine are then not included in new backups. If you still want them backed up, leave the box unchecked until after the final deletion."
+msgstr "Añade «mvp-quarantine» a la lista de exclusión de uploads. Nota: los archivos en cuarentena no se incluirán en nuevas copias de seguridad. Si aun así quieres que se incluyan, deja la casilla sin marcar hasta la eliminación definitiva."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "All unattached"
+msgstr "Todos los no adjuntos"
+
+msgid "Already in quarantine."
+msgstr "Ya está en cuarentena."
+
+msgid "An automatic scan is currently running (it continues in the background)."
+msgstr "Hay un análisis automático en curso (continúa en segundo plano)."
+
+msgid "Analyse log"
+msgstr "Analizar registro"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Automatically move to quarantine on a schedule (without confirmation)"
+msgstr "Mover a cuarentena automáticamente de forma programada (sin confirmación)"
+
+msgid "Backups (UpdraftPlus)"
+msgstr "Copias de seguridad (UpdraftPlus)"
+
+msgid "Candidates"
+msgstr "Candidatos"
+
+msgid "Cannot be moved and not counted as candidates: %1$d duplicates of media in use, %2$d entries without a file."
+msgstr "No se pueden mover ni se cuentan como candidatos: %1$d duplicados de medios en uso, %2$d entradas sin archivo."
+
+msgid "Cannot be moved: nothing is left on the server."
+msgstr "No se puede mover: ya no queda nada en el servidor."
+
+msgid "Cannot be moved: the file is needed by an item in use."
+msgstr "No se puede mover: un elemento en uso necesita el archivo."
+
+msgid "Cannot delete: this medium is neither a duplicate of an item in use nor missing its file."
+msgstr "No se puede eliminar: este medio no es un duplicado de un elemento en uso ni le falta el archivo."
+
+msgid "Category/term:"
+msgstr "Categoría/término:"
+
+msgid "Connection problem, retrying …"
+msgstr "Problema de conexión, reintentando …"
+
+msgid "Content"
+msgstr "Contenido"
+
+msgid "Content (filtered)"
+msgstr "Contenido (filtrado)"
+
+msgid "Daily"
+msgstr "Diario"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Date basis"
+msgstr "Base de la fecha"
+
+msgid "Defines when a medium counts as “not accessed for a long time”. The “Access” filter in the results list uses this threshold. Combined with “No match found”, all unused and old media can be moved to quarantine at once."
+msgstr "Define cuándo se considera que un medio «no se ha accedido desde hace mucho». El filtro «Acceso» de la lista de resultados usa este umbral. Combinado con «Sin coincidencias», se pueden mover a cuarentena de una vez todos los medios sin uso y antiguos."
+
+msgid "Delete ALL entries that cannot be moved (duplicates and entries without a file) from the media library? Shared files are kept. The entries themselves are removed permanently."
+msgstr "¿Eliminar de la biblioteca de medios TODAS las entradas que no se pueden mover (duplicados y entradas sin archivo)? Los archivos compartidos se conservan. Las entradas se eliminan de forma permanente."
+
+msgid "Delete entries that cannot be moved"
+msgstr "Eliminar entradas que no se pueden mover"
+
+msgid "Delete entry only"
+msgstr "Eliminar solo la entrada"
+
+msgid "Delete only the entry in the media library? For duplicates, the shared file is kept; for missing files there is nothing to lose. The entry itself is removed permanently."
+msgstr "¿Eliminar solo la entrada de la biblioteca de medios? En los duplicados se conserva el archivo compartido; si falta el archivo, no se pierde nada. La entrada se elimina de forma permanente."
+
+msgid "Delete selection permanently"
+msgstr "Eliminar la selección definitivamente"
+
+msgid "Deletion failed."
+msgstr "Error al eliminar."
+
+msgid "Discard log data"
+msgstr "Descartar datos del registro"
+
+msgid "Discard results"
+msgstr "Descartar resultados"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Done: %1$s lines read, %2$s accesses to uploads found."
+msgstr "Hecho: %1$s líneas leídas, %2$s accesos a uploads encontrados."
+
+msgid "Done: %1$s, failed: %2$s"
+msgstr "Hecho: %1$s, con error: %2$s"
+
+msgid "Duplicate of #%d"
+msgstr "Duplicado de #%d"
+
+msgid "Each run rescans the media library (strict mode) and only moves media with no match found whose last access is older than the threshold. Nothing is ever permanently deleted. Results of a manual scan are overwritten in the process."
+msgstr "Cada ejecución vuelve a analizar la biblioteca de medios (modo estricto) y solo mueve los medios sin coincidencias cuyo último acceso es anterior al umbral. Nunca se elimina nada de forma permanente. Los resultados de un análisis manual se sobrescriben."
+
+msgid "Enfold detected: layout builder data (shortcodes and meta) as well as the Enfold theme options are scanned too."
+msgstr "Enfold detectado: también se analizan los datos del constructor de diseños (shortcodes y metadatos) y las opciones del tema Enfold."
+
+msgid "Error while analysing the log:"
+msgstr "Error al analizar el registro:"
+
+msgid "Excerpt"
+msgstr "Extracto"
+
+msgid "Exclude quarantine folder from UpdraftPlus backups"
+msgstr "Excluir la carpeta de cuarentena de las copias de UpdraftPlus"
+
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "File could not be moved (check permissions)."
+msgstr "No se pudo mover el archivo (comprueba los permisos)."
+
+msgid "File missing"
+msgstr "Archivo ausente"
+
+msgid "Files are only changed on an explicit click: first into quarantine (restorable), and only then deleted permanently."
+msgstr "Los archivos solo se modifican con un clic explícito: primero a cuarentena (restaurable) y solo después se eliminan definitivamente."
+
+msgid "Finishing …"
+msgstr "Finalizando …"
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Important: “No match found” is only a hint, not proof. Not detected are, for example, references from theme files, external sites, newsletters or files on the server. Always create a backup before deleting."
+msgstr "Importante: «Sin coincidencias» es solo una indicación, no una prueba. No se detectan, por ejemplo, referencias desde archivos del tema, sitios externos, boletines o archivos del servidor. Haz siempre una copia de seguridad antes de eliminar."
+
+msgid "In quarantine"
+msgstr "En cuarentena"
+
+msgid "In use"
+msgstr "En uso"
+
+msgid "Include revisions (more thorough, but slower)"
+msgstr "Incluir revisiones (más a fondo, pero más lento)"
+
+msgid "Insufficient permissions."
+msgstr "Permisos insuficientes."
+
+msgid "Invalid request."
+msgstr "Solicitud no válida."
+
+msgid "Last access"
+msgstr "Último acceso"
+
+msgid "Last access older than the threshold"
+msgstr "Último acceso anterior al umbral"
+
+msgid "Last access within the threshold"
+msgstr "Último acceso dentro del umbral"
+
+msgid "Last automatic run: %1$s – error: %2$s"
+msgstr "Última ejecución automática: %1$s – error: %2$s"
+
+msgid "Last automatic run: %1$s – moved: %2$d, failed: %3$d"
+msgstr "Última ejecución automática: %1$s – movidos: %2$d, con error: %3$d"
+
+msgid "Last requested"
+msgstr "Última solicitud"
+
+msgid "Lists unattached media and shows where they are used anyway (content, meta, options, Enfold). The scan is read-only; files can optionally be moved to quarantine, also automatically when the last access is more than X months ago; an access log shows whether media are still requested."
+msgstr "Lista los medios no adjuntos y muestra dónde se usan de todos modos (contenido, metadatos, opciones, Enfold). El análisis es de solo lectura; los archivos pueden moverse opcionalmente a cuarentena, también automáticamente cuando el último acceso fue hace más de X meses; un registro de acceso muestra si los medios se siguen solicitando."
+
+msgid "Loading …"
+msgstr "Cargando …"
+
+msgid "Matches"
+msgstr "Coincidencias"
+
+msgid "Max. files per run"
+msgstr "Máx. de archivos por ejecución"
+
+msgid "Media Usage Checker"
+msgstr "Media Usage Checker"
+
+msgid "Media Usage Checker, version %s"
+msgstr "Media Usage Checker, versión %s"
+
+msgid "Meta:"
+msgstr "Meta:"
+
+msgid "Modification date only (mtime)"
+msgstr "Solo fecha de modificación (mtime)"
+
+msgid "Move selection to quarantine"
+msgstr "Mover la selección a cuarentena"
+
+msgid "Move the selected files to quarantine? They will no longer be accessible in the media library, but can be restored."
+msgstr "¿Mover los archivos seleccionados a cuarentena? Ya no estarán accesibles en la biblioteca de medios, pero se podrán restaurar."
+
+msgid "Newest value of access and modification date"
+msgstr "Valor más reciente de la fecha de acceso y de modificación"
+
+msgid "No entries found."
+msgstr "No se encontraron entradas."
+
+msgid "No files found on the server (expected: %s)."
+msgstr "No se encontraron archivos en el servidor (esperados: %s)."
+
+msgid "No match found"
+msgstr "Sin coincidencias"
+
+msgid "No match found (candidates)"
+msgstr "Sin coincidencias (candidatos)"
+
+msgid "Not a candidate (in use, attached or not in the scan)."
+msgstr "No es candidato (en uso, adjunto o no incluido en el análisis)."
+
+msgid "Not a media item."
+msgstr "No es un elemento multimedia."
+
+msgid "Not all files could be restored (target path occupied or permissions missing)."
+msgstr "No se pudieron restaurar todos los archivos (ruta de destino ocupada o faltan permisos)."
+
+msgid "Not in quarantine."
+msgstr "No está en cuarentena."
+
+msgid "Note: Backups, virus scanners or sync tools read files and can update the access date. A CDN or cache serves files without the origin server reading them – then files look older than they are."
+msgstr "Nota: las copias de seguridad, los antivirus o las herramientas de sincronización leen archivos y pueden actualizar la fecha de acceso. Un CDN o una caché sirve archivos sin que el servidor de origen los lea; entonces los archivos parecen más antiguos de lo que son."
+
+msgid "Note: for almost all sampled files the access date is not newer than the modification date. This suggests your server does not update access times (noatime) or the files were never served. In that case, better choose “Upload date” or “Modification date” as the basis."
+msgstr "Nota: en casi todos los archivos de la muestra la fecha de acceso no es posterior a la de modificación. Esto sugiere que tu servidor no actualiza las fechas de acceso (noatime) o que los archivos nunca se sirvieron. En ese caso, elige mejor «Fecha de subida» o «Fecha de modificación» como base."
+
+msgid "Option:"
+msgstr "Opción:"
+
+msgid "Page %1$s of %2$s"
+msgstr "Página %1$s de %2$s"
+
+msgid "Permanently delete the selected media? This cannot be undone."
+msgstr "¿Eliminar definitivamente los medios seleccionados? Esta acción no se puede deshacer."
+
+msgid "Please select entries first."
+msgstr "Selecciona primero algunas entradas."
+
+msgid "Please select one or more log files first."
+msgstr "Selecciona primero uno o más archivos de registro."
+
+msgid "Post #%d (no longer exists)"
+msgstr "Entrada #%d (ya no existe)"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Quarantine size"
+msgstr "Tamaño de la cuarentena"
+
+msgid "Reading %1$s: %2$s lines …"
+msgstr "Leyendo %1$s: %2$s líneas …"
+
+msgid "Reading unattached media …"
+msgstr "Leyendo medios no adjuntos …"
+
+msgid "Really discard the saved scan results?"
+msgstr "¿Descartar realmente los resultados guardados del análisis?"
+
+msgid "Really discard the stored log counters?"
+msgstr "¿Descartar realmente los contadores del registro guardados?"
+
+msgid "Referrer"
+msgstr "Referente"
+
+msgid "Requests"
+msgstr "Solicitudes"
+
+msgid "Requests (bots)"
+msgstr "Solicitudes (bots)"
+
+msgid "Requests (excluding bots)"
+msgstr "Solicitudes (sin bots)"
+
+msgid "Requests:"
+msgstr "Solicitudes:"
+
+msgid "Restore selection"
+msgstr "Restaurar la selección"
+
+msgid "Restore the selected files from quarantine?"
+msgstr "¿Restaurar los archivos seleccionados desde la cuarentena?"
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+msgid "Scan"
+msgstr "Analizar"
+
+msgid "Scan again"
+msgstr "Analizar de nuevo"
+
+msgid "Scan complete."
+msgstr "Análisis completado."
+
+msgid "Scan failed. Please try again."
+msgstr "El análisis falló. Inténtalo de nuevo."
+
+msgid "Scan from %s"
+msgstr "Análisis del %s"
+
+msgid "Scan running …"
+msgstr "Análisis en curso …"
+
+msgid "Scanning category and term metadata …"
+msgstr "Analizando metadatos de categorías y términos …"
+
+msgid "Scanning options and theme settings …"
+msgstr "Analizando opciones y ajustes del tema …"
+
+msgid "Scanning post metadata (e.g. Enfold Layout Builder) …"
+msgstr "Analizando metadatos de entradas (p. ej., Enfold Layout Builder) …"
+
+msgid "Scanning posts, pages and layouts …"
+msgstr "Analizando entradas, páginas y diseños …"
+
+msgid "Scanning user metadata …"
+msgstr "Analizando metadatos de usuarios …"
+
+msgid "Search:"
+msgstr "Buscar:"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+msgid "Show:"
+msgstr "Mostrar:"
+
+msgid "Shows whether media are still being requested, e.g. by podcast apps or external sites. Download log files (.log, .txt, .gz) from your host and select them here. The analysis runs in the browser; only counters per medium are stored – no IP addresses and no user agents."
+msgstr "Muestra si los medios se siguen solicitando, p. ej., por apps de podcast o sitios externos. Descarga los archivos de registro (.log, .txt, .gz) de tu hosting y selecciónalos aquí. El análisis se ejecuta en el navegador; solo se guardan contadores por medio, sin direcciones IP ni agentes de usuario."
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Size of candidates (original files)"
+msgstr "Tamaño de los candidatos (archivos originales)"
+
+msgid "Start scan"
+msgstr "Iniciar análisis"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status and matches"
+msgstr "Estado y coincidencias"
+
+msgid "Still in use"
+msgstr "Aún en uso"
+
+msgid "Strict mode: treat every number in metadata and options as a possible media ID (more matches, more false alarms)"
+msgstr "Modo estricto: trata cada número de los metadatos y opciones como un posible ID de medio (más coincidencias, más falsas alarmas)"
+
+msgid "The longer the period (several months), the more meaningful. No requests within a few days prove nothing."
+msgstr "Cuanto más largo sea el período (varios meses), más significativo. Que no haya solicitudes en unos pocos días no demuestra nada."
+
+msgid "The newest value across the original and all image sizes is used."
+msgstr "Se usa el valor más reciente del original y de todos los tamaños de imagen."
+
+msgid "The quarantine folder is now excluded from UpdraftPlus backups."
+msgstr "La carpeta de cuarentena ahora está excluida de las copias de UpdraftPlus."
+
+msgid "The quarantine folder is part of the UpdraftPlus backups again."
+msgstr "La carpeta de cuarentena vuelve a formar parte de las copias de UpdraftPlus."
+
+msgid "The same file is also used by media item #%d (attached or in use)."
+msgstr "El mismo archivo también lo usa el elemento multimedia #%d (adjunto o en uso)."
+
+msgid "The scan is read-only. It lists all media files that are not attached to a post (“unattached”) and shows where they are still being used."
+msgstr "El análisis es de solo lectura. Lista todos los archivos multimedia que no están adjuntos a una entrada («no adjuntos») y muestra dónde se siguen usando."
+
+msgid "This browser cannot decompress .gz files. Please extract the file first."
+msgstr "Este navegador no puede descomprimir archivos .gz. Extrae primero el archivo."
+
+msgid "Threshold (months)"
+msgstr "Umbral (meses)"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Title or file name"
+msgstr "Título o nombre de archivo"
+
+msgid "Total unattached"
+msgstr "Total de no adjuntos"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Type:"
+msgstr "Tipo:"
+
+msgid "Upload date (database)"
+msgstr "Fecha de subida (base de datos)"
+
+msgid "Usage Checker"
+msgstr "Usage Checker"
+
+msgid "User:"
+msgstr "Usuario:"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Warning: according to the access log, at least one selected medium was still requested. Move to quarantine anyway?"
+msgstr "Aviso: según el registro de acceso, al menos un medio seleccionado se siguió solicitando. ¿Mover a cuarentena de todos modos?"
+
+msgid "Weekly"
+msgstr "Semanal"
+
+msgid "With requests"
+msgstr "Con solicitudes"
+
+msgid "Without requests"
+msgstr "Sin solicitudes"
+
+msgid "last %s"
+msgstr "últimos %s"
+
+msgid "no referrer"
+msgstr "sin referente"
+
+msgid "no referrer (direct/app)"
+msgstr "sin referente (directo/app)"
+
+msgid "own site"
+msgstr "sitio propio"
+
+msgid "since %s"
+msgstr "desde %s"
+
+msgid "… and more matches"
+msgstr "… y más coincidencias"

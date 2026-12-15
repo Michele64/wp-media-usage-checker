@@ -4,7 +4,7 @@ Tags: médias, médias inutilisés, nettoyage, médiathèque, quarantaine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,12 @@ Liste tous les médias non rattachés à un article et montre où chaque fichier
 3. En cas de passage depuis l'ancien dossier medien-verwendungspruefer, désactivez et supprimez d'abord cette version ; les réglages et la quarantaine sont conservés.
 
 == Changelog ==
+
+= 1.8.2 =
+* Ajout de traductions : espagnol, portugais (Brésil), néerlandais, polonais, japonais et chinois (simplifié).
+
+= 1.8.1 =
+* Ajout d'un lien « Réglages » dans la liste des extensions, qui ouvre la page de l'extension.
 
 = 1.8.0 =
 * Mises à jour automatiques via les releases GitHub (Plugin Update Checker 6.x) avec fenêtre « Voir les détails » localisée ; l'anglais est désormais la langue source (allemand, danois, italien et français en traductions) ; nom affiché « Media Usage Checker » ; slug, dossier et domaine de texte renommés en wp-media-usage-checker.

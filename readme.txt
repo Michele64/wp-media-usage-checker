@@ -4,7 +4,7 @@ Tags: media, unused media, cleanup, media library, quarantine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,12 @@ Lists all media that are not attached to a post and shows where each file is sti
 3. If you upgrade from the old folder medien-verwendungspruefer, deactivate and delete that version first; settings and quarantine are kept.
 
 == Changelog ==
+
+= 1.8.2 =
+* Added translations: Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified).
+
+= 1.8.1 =
+* Added a “Settings” link in the plugin list that opens the plugin page.
 
 = 1.8.0 =
 * Automatic updates via GitHub releases (Plugin Update Checker 6.x) with a localized “View details” popup; English is now the source language (German, Danish, Italian and French as translations); display name “Media Usage Checker”; slug, folder and text domain renamed to wp-media-usage-checker.

@@ -24,6 +24,21 @@ class MVP_Admin {
 		add_action( 'wp_ajax_mvp_updraft', array( $this, 'ajax_updraft' ) );
 		add_action( 'wp_ajax_mvp_settings', array( $this, 'ajax_settings' ) );
 		add_action( 'admin_post_mvp_export', array( $this, 'export_csv' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( MVP_FILE ), array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * Adds a "Settings" link to the plugin list.
+	 *
+	 * @param string[] $links Existing action links.
+	 * @return string[]
+	 */
+	public function action_links( $links ) {
+		array_unshift(
+			$links,
+			'<a href="' . esc_url( admin_url( 'upload.php?page=mvp' ) ) . '">' . esc_html__( 'Settings', 'wp-media-usage-checker' ) . '</a>'
+		);
+		return $links;
 	}
 
 	/* ------------------------------------------------------------------ */

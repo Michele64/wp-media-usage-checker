@@ -1,6 +1,6 @@
 # Medien-Verwendungsprüfer (wp-media-usage-checker)
 
-**Version:** 1.8.0
+**Version:** 1.8.2
 
 WordPress-Plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Anzeigename englisch „Media Usage Checker“, auf Deutsch „Medien-Verwendungsprüfer“.
 
@@ -85,7 +85,7 @@ Ergänzt die Verwendungsprüfung um die Frage „Wann wurde zuletzt auf die Date
 
 ## Sprachen
 
-Quellsprache der Texte ist Englisch. Übersetzungen: Deutsch, Dänisch, Italienisch, Französisch (`languages/`, `de_DE`, `da_DK`, `it_IT`, `fr_FR`).
+Quellsprache der Texte ist Englisch. Übersetzungen: Deutsch, Dänisch, Italienisch, Französisch, Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch, Chinesisch (`languages/`, `de_DE`, `da_DK`, `it_IT`, `fr_FR`, `es_ES`, `pt_BR`, `nl_NL`, `pl_PL`, `ja`, `zh_CN`).
 
 ## Versionierung
 
@@ -101,9 +101,17 @@ Beim Löschen des Plugins werden die gespeicherten Scan-Daten (`mvp_index`, `mvp
 - Plugin Update Checker 6.x in `lib/plugin-update-checker/`, Start bei `init` (Priorität 20) nur im Backend, bei Cron und in WP-CLI (`mvp_init_updater()`); optionale Konstante `MVP_GITHUB_TOKEN`.
 - Das Popup „Details ansehen“ zeigt die lokalisierte `readme-{locale}.txt` (Filter `mvp_localize_plugin_info`, Sprach-Fallback z. B. `de_AT` → `de_DE`).
 - `release.sh` liest die Version (ändert keine Dateien), prüft sie in Header, `MVP_VERSION`, `README.md`, dieser Datei und allen readmes, committet, taggt, pusht und erstellt das GitHub-Release mit ZIP-Asset (`git archive`, Ordner im ZIP ohne Version; `export-ignore` in `.gitattributes`).
-- Neue Texte: Quelltexte Englisch, in `.pot`/`.po` ergänzen und zu `.mo` kompilieren (`de_DE`, `da_DK`, `it_IT`, `fr_FR`).
+- Neue Texte: Quelltexte Englisch, in `.pot`/`.po` ergänzen und zu `.mo` kompilieren (alle elf Sprachen).
 
 ## Versionsverlauf
+
+### 1.8.2 – 2026-12-14
+
+- Neu: Übersetzungen für Spanisch (`es_ES`), Portugiesisch (`pt_BR`), Niederländisch (`nl_NL`), Polnisch (`pl_PL`), Japanisch (`ja`) und Chinesisch (`zh_CN`) samt lokalisierten `readme-<locale>.txt`.
+
+### 1.8.1 – 2026-12-14
+
+- Neu: Link „Einstellungen“ in der Pluginliste, der direkt zur Seite *Medien → Usage Checker* führt.
 
 ### 1.8.0 – 2026-12-14
 
