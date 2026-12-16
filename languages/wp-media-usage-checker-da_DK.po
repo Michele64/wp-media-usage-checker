@@ -633,3 +633,75 @@ msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr ""
 "Frontend-scanning: %1$s sider, %2$s stylesheets, %3$s mislykkede "
 "forespørgsler"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "Sikkerhedskopiér uploads-mappen nu (UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "Åbn UpdraftPlus"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+"Anbefales før medier slettes permanent. Starter en sikkerhedskopi af kun "
+"uploads-mappen (uden database, plugins og temaer) med dine UpdraftPlus-"
+"lagerindstillinger."
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr ""
+"Uploads-sikkerhedskopien er startet i baggrunden. Fremskridt og resultat "
+"vises på UpdraftPlus-siden."
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "En uploads-sikkerhedskopi blev allerede startet for et øjeblik siden."
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"UpdraftPlus er installeret: Sørg for, at der findes en aktuel sikkerhedskopi"
+" af uploads-mappen, før du sletter (knappen “Sikkerhedskopiér uploads-mappen"
+" nu” i backup-området)."
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+"Skal de markerede medier først downloades som ZIP-fil og derefter slettes "
+"permanent? Når downloadet er startet, bliver du spurgt igen, før noget "
+"slettes."
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+"Downloadet er startet. Når ZIP-filen er gemt helt, kan de markerede medier "
+"nu slettes permanent. Det kan ikke fortrydes. Slet nu?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "Downloadet blev ikke startet. Der blev ikke slettet noget."
+
+msgid "Creating the ZIP file …"
+msgstr "Opretter ZIP-filen …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr "For mange medier markeret til ét download (maksimalt 500)."
+
+msgid "Download, then delete permanently"
+msgstr "Download, og slet derefter permanent"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr "ZIP-understøttelse (ZipArchive) er ikke tilgængelig på denne server."
+
+msgid "No files found in quarantine for the selection."
+msgstr "Der blev ikke fundet filer i karantænen for markeringen."
+
+msgid "Could not create the ZIP file."
+msgstr "ZIP-filen kunne ikke oprettes."

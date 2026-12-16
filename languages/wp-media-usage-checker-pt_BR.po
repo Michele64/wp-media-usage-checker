@@ -647,3 +647,76 @@ msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr ""
 "Análise do frontend: %1$s páginas, %2$s folhas de estilo, %3$s requisições "
 "com falha"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "Fazer backup da pasta uploads agora (UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "Abrir UpdraftPlus"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+"Recomendado antes de excluir mídias permanentemente. Inicia um backup "
+"somente da pasta uploads (sem banco de dados, plugins e temas) com suas "
+"configurações de armazenamento do UpdraftPlus."
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr ""
+"O backup de uploads foi iniciado em segundo plano. O progresso e o resultado"
+" aparecem na página do UpdraftPlus."
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "Um backup de uploads já foi iniciado há pouco."
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"O UpdraftPlus está instalado: antes de excluir, certifique-se de que exista "
+"um backup atual da pasta uploads (botão “Fazer backup da pasta uploads "
+"agora” na área de backups)."
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+"Baixar primeiro as mídias selecionadas como arquivo ZIP e depois excluí-las "
+"permanentemente? Depois que o download começar, você será perguntado mais "
+"uma vez antes de excluir qualquer coisa."
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+"O download foi iniciado. Quando o arquivo ZIP estiver totalmente salvo, as "
+"mídias selecionadas podem ser excluídas permanentemente agora. Isso não pode"
+" ser desfeito. Excluir agora?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "O download não foi iniciado. Nada foi excluído."
+
+msgid "Creating the ZIP file …"
+msgstr "Criando o arquivo ZIP …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr "Mídias demais selecionadas para um download (máximo de 500)."
+
+msgid "Download, then delete permanently"
+msgstr "Baixar e depois excluir permanentemente"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr "O suporte a ZIP (ZipArchive) não está disponível neste servidor."
+
+msgid "No files found in quarantine for the selection."
+msgstr "Nenhum arquivo encontrado na quarentena para a seleção."
+
+msgid "Could not create the ZIP file."
+msgstr "Não foi possível criar o arquivo ZIP."

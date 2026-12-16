@@ -1,6 +1,6 @@
 # Medien-Verwendungsprüfer (wp-media-usage-checker)
 
-**Version:** 1.9.0
+**Version:** 1.11.0
 
 WordPress-Plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Anzeigename englisch „Media Usage Checker“, auf Deutsch „Medien-Verwendungsprüfer“.
 
@@ -104,6 +104,20 @@ Beim Löschen des Plugins werden die gespeicherten Scan-Daten (`mvp_index`, `mvp
 - Neue Texte: Quelltexte Englisch, in `.pot`/`.po` ergänzen und zu `.mo` kompilieren (alle elf Sprachen).
 
 ## Versionsverlauf
+
+### 1.11.0 – 2026-12-16
+
+- Neu: Button „Herunterladen, dann endgültig löschen“ (nur im Filter „Quarantäne“). Ablauf: Bestätigung → POST an `admin-post.php?action=mvp_download` (Nonce `mvp_download`, nur `manage_options`, max. 500 IDs) → der Server packt die Quarantäne-Dateien der markierten Medien (Originale, Größen, Backups, WebP/AVIF; Pfade wie im Uploads-Ordner) per `ZipArchive` in eine ZIP-Datei und sendet sie als Download → sobald der Browser den Download beginnt (Cookie `mvp_dl_<token>`), folgt eine zweite Bestätigung → erst dann `purge`. Schlägt der Download fehl (Fehlerseite im versteckten iframe, kein Cookie nach 10 Minuten), wird nichts gelöscht.
+- Hinweis: Das Plugin kann nicht prüfen, ob der Browser die Datei vollständig gespeichert hat – daher die zweite Bestätigung. Voraussetzung: PHP-Erweiterung `zip`.
+
+### 1.10.1 – 2026-12-16
+
+- Neu: Ist UpdraftPlus aktiv, ergänzt die Bestätigung vor dem endgültigen Löschen einen Hinweis, vorher ein Uploads-Backup zu erstellen (i18n-Schlüssel `purgeHint`).
+
+### 1.10.0 – 2026-12-16
+
+- Neu: Ist UpdraftPlus aktiv, gibt es im Bereich „Backups (UpdraftPlus)“ den Button „Uploads-Ordner jetzt sichern“. Er plant per `wp_schedule_single_event` (Hook `mvp_updraft_backup_run`) einen WP-Cron-Lauf, der `$updraftplus->boot_backup( true, false, array( 'uploads' ) )` aufruft – nur Dateien, nur die Entität „uploads“, mit den UpdraftPlus-Speichereinstellungen. Sperre 10 Minuten (Transient `mvp_backup_lock`) gegen Doppelstarts; Link „UpdraftPlus öffnen“ (`options-general.php?page=updraftplus`).
+- Hinweis: Das Backup läuft ohne Rückmeldung an das Plugin; Fortschritt und Ergebnis zeigt UpdraftPlus selbst. Ist die Quarantäne vom Backup ausgeschlossen, fehlt sie auch darin.
 
 ### 1.9.0 – 2026-12-16
 

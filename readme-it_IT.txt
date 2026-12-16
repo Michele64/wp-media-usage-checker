@@ -4,7 +4,7 @@ Tags: media, media inutilizzati, pulizia, libreria multimediale, quarantena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Elenca tutti i media non allegati a un articolo e mostra dove ogni file viene an
 3. Se passi dalla vecchia cartella medien-verwendungspruefer, disattiva ed elimina prima quella versione; impostazioni e quarantena vengono mantenute.
 
 == Changelog ==
+
+= 1.11.0 =
+* Nuovo pulsante “Scarica, poi elimina definitivamente” nella vista quarantena: comprime i media selezionati (originali, dimensioni e backup) in un file ZIP, avvia il download e chiede conferma ancora una volta prima di eliminare.
+
+= 1.10.1 =
+* Prima dell’eliminazione definitiva dei media, un avviso ricorda di creare un backup di uploads se UpdraftPlus è installato.
+
+= 1.10.0 =
+* Se UpdraftPlus è attivo, un nuovo pulsante avvia il backup della sola cartella uploads (consigliato prima di eliminare definitivamente i media). Viene eseguito in background tramite WP-Cron con le impostazioni di archiviazione di UpdraftPlus; un link apre la pagina di UpdraftPlus.
 
 = 1.9.0 =
 * Scansione frontend opzionale: recupera tutti i tipi di contenuto pubblici, gli archivi di termini/autori/date e i fogli di stile trovati (incl. @import) e cerca i media nell’output renderizzato. Trova i media usati solo dall’output di tema o plugin. La pulizia automatica ripete la scansione frontend se l’ultima scansione manuale l’ha usata.

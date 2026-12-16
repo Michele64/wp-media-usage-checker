@@ -594,3 +594,69 @@ msgstr "フロントエンド:"
 
 msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr "フロントエンドスキャン:%1$s ページ、%2$s スタイルシート、失敗したリクエスト %3$s 件"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "uploads フォルダを今すぐバックアップ(UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "UpdraftPlus を開く"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+"メディアを完全に削除する前に推奨します。UpdraftPlus のストレージ設定で、uploads "
+"フォルダのみ(データベース、プラグイン、テーマを除く)のバックアップを開始します。"
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr "uploads のバックアップをバックグラウンドで開始しました。進行状況と結果は UpdraftPlus のページで確認できます。"
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "uploads のバックアップは少し前にすでに開始されています。"
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"UpdraftPlus がインストールされています。削除する前に、uploads "
+"フォルダの最新のバックアップがあることを確認してください(バックアップ欄の「uploads フォルダを今すぐバックアップ」ボタン)。"
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+"選択したメディアを先に ZIP ファイルとしてダウンロードし、その後で完全に削除しますか?ダウンロード開始後、何かを削除する前にもう一度確認します。"
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+"ダウンロードを開始しました。ZIP "
+"ファイルが完全に保存されたら、選択したメディアを今すぐ完全に削除できます。この操作は元に戻せません。今すぐ削除しますか?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "ダウンロードが開始されませんでした。何も削除されていません。"
+
+msgid "Creating the ZIP file …"
+msgstr "ZIP ファイルを作成しています …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr "1 回のダウンロードには選択数が多すぎます(最大 500 件)。"
+
+msgid "Download, then delete permanently"
+msgstr "ダウンロードしてから完全に削除"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr "このサーバーでは ZIP サポート(ZipArchive)を利用できません。"
+
+msgid "No files found in quarantine for the selection."
+msgstr "選択に該当するファイルが隔離フォルダーに見つかりませんでした。"
+
+msgid "Could not create the ZIP file."
+msgstr "ZIP ファイルを作成できませんでした。"

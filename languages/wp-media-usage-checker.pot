@@ -573,3 +573,62 @@ msgstr ""
 
 msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr ""
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr ""
+
+msgid "Open UpdraftPlus"
+msgstr ""
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr ""
+
+msgid "An uploads backup was already started a short while ago."
+msgstr ""
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+
+msgid "The download did not start. Nothing was deleted."
+msgstr ""
+
+msgid "Creating the ZIP file …"
+msgstr ""
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr ""
+
+msgid "Download, then delete permanently"
+msgstr ""
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr ""
+
+msgid "No files found in quarantine for the selection."
+msgstr ""
+
+msgid "Could not create the ZIP file."
+msgstr ""

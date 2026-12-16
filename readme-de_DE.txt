@@ -4,7 +4,7 @@ Tags: medien, ungenutzte medien, aufräumen, mediathek, quarantäne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Listet alle Medien ohne Zuordnung zu einem Beitrag und zeigt pro Datei, wo sie t
 3. Beim Wechsel vom alten Ordner medien-verwendungspruefer die alte Version vorher deaktivieren und löschen; Einstellungen und Quarantäne bleiben erhalten.
 
 == Changelog ==
+
+= 1.11.0 =
+* Neuer Button „Herunterladen, dann endgültig löschen“ in der Quarantäne-Ansicht: packt die markierten Medien (Originale, Größen und Backups) in eine ZIP-Datei, startet den Download und fragt vor dem Löschen noch einmal nach.
+
+= 1.10.1 =
+* Vor dem endgültigen Löschen von Medien erinnert ein Hinweis an ein Uploads-Backup, wenn UpdraftPlus installiert ist.
+
+= 1.10.0 =
+* Ist UpdraftPlus aktiv, startet ein neuer Button ein Backup nur des Uploads-Ordners (empfohlen vor dem endgültigen Löschen von Medien). Es läuft im Hintergrund über WP-Cron mit deinen UpdraftPlus-Speichereinstellungen; ein Link öffnet die UpdraftPlus-Seite.
 
 = 1.9.0 =
 * Optionaler Frontend-Scan: ruft alle öffentlichen Beitragstypen, Kategorie-/Autoren-/Datumsarchive und die dort gefundenen Stylesheets (inkl. @import) ab und durchsucht die gerenderte Ausgabe nach Medien. Findet Medien, die nur über Theme- oder Plugin-Ausgabe eingebunden sind. Die automatische Bereinigung wiederholt den Frontend-Scan, wenn der letzte manuelle Scan ihn genutzt hat.

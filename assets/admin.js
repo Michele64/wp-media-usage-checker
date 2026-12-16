@@ -129,6 +129,7 @@
 		$('mvp-b-move').style.display = f === 'unused' ? '' : 'none';
 		$('mvp-b-restore').style.display = f === 'quarantine' ? '' : 'none';
 		$('mvp-b-purge').style.display = f === 'quarantine' ? '' : 'none';
+		$('mvp-b-dlpurge').style.display = f === 'quarantine' ? '' : 'none';
 	}
 
 	function updateDrop() {
@@ -195,6 +196,7 @@
 		if (!ids.length) { msg.textContent = i18n.nothing; return; }
 
 		var question = op === 'quarantine' ? i18n.confirmMove : (op === 'restore' ? i18n.confirmBack : i18n.confirmPurge);
+		if (op === 'purge' && i18n.purgeHint) { question += '\n\n' + i18n.purgeHint; }
 		if (!window.confirm(question)) { return; }
 
 		if (op === 'quarantine') {
@@ -203,6 +205,78 @@
 		}
 
 		runOp(op, ids);
+	}
+
+	/* Downloads the selection as a ZIP, then (after a second confirmation) deletes it. */
+	function downloadThenPurge() {
+		var ids = selectedIds();
+		var msg = $('mvp-bulk-msg');
+		if (!ids.length) { msg.textContent = i18n.nothing; return; }
+		if (ids.length > 500) { msg.textContent = i18n.dlTooMany; return; }
+		if (!window.confirm(i18n.dlConfirm)) { return; }
+
+		var token = String(Date.now()) + Math.floor(Math.random() * 1000);
+		var name = 'mvp-dl-frame';
+		var frame = document.getElementById(name);
+		if (!frame) {
+			frame = document.createElement('iframe');
+			frame.id = name;
+			frame.name = name;
+			frame.style.display = 'none';
+			document.body.appendChild(frame);
+		}
+		var form = document.createElement('form');
+		form.method = 'POST';
+		form.action = cfg.exportUrl;
+		form.target = name;
+		form.style.display = 'none';
+		function field(k, v) {
+			var i = document.createElement('input');
+			i.type = 'hidden'; i.name = k; i.value = v;
+			form.appendChild(i);
+		}
+		field('action', 'mvp_download');
+		field('_wpnonce', cfg.downloadNonce);
+		field('token', token);
+		ids.forEach(function (id) { field('ids[]', id); });
+		document.body.appendChild(form);
+		msg.textContent = i18n.dlWaiting;
+		$('mvp-b-dlpurge').disabled = true;
+		form.submit();
+		document.body.removeChild(form);
+
+		var waited = 0;
+		var timer;
+		// An error page (instead of a file) loads into the frame: stop at once, nothing is deleted.
+		frame.onload = function () {
+			var url = '';
+			try { url = frame.contentDocument ? String(frame.contentDocument.URL) : ''; } catch (err) { url = ''; }
+			if (url && 'about:blank' !== url && document.cookie.indexOf('mvp_dl_' + token + '=') === -1) {
+				clearInterval(timer);
+				$('mvp-b-dlpurge').disabled = false;
+				msg.textContent = i18n.dlFailed;
+			}
+		};
+		timer = setInterval(function () {
+			waited += 1;
+			if (document.cookie.indexOf('mvp_dl_' + token + '=') !== -1) {
+				clearInterval(timer);
+				document.cookie = 'mvp_dl_' + token + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+				$('mvp-b-dlpurge').disabled = false;
+				// Short pause so that the browser can start saving the file.
+				setTimeout(function () {
+					if (window.confirm(i18n.dlDelete)) {
+						runOp('purge', ids);
+					} else {
+						msg.textContent = '';
+					}
+				}, 800);
+			} else if (waited > 600) {
+				clearInterval(timer);
+				$('mvp-b-dlpurge').disabled = false;
+				msg.textContent = i18n.dlFailed;
+			}
+		}, 1000);
 	}
 
 	/* Deletes only the entries of non-movable candidates (duplicates, missing files). */
@@ -342,6 +416,7 @@
 		['mvp-b-move', 'mvp-b-restore', 'mvp-b-purge'].forEach(function (id) {
 			$(id).addEventListener('click', bulk);
 		});
+		$('mvp-b-dlpurge').addEventListener('click', downloadThenPurge);
 		$('mvp-b-drop').addEventListener('click', function () { dropEntries(dropIds.slice(), true); });
 		$('mvp-rows').addEventListener('click', function (e) {
 			var b = e.target.closest ? e.target.closest('.mvp-drop') : null;
@@ -368,6 +443,19 @@
 				}).catch(function (err) {
 					$('mvp-updraft').checked = !on;
 					$('mvp-updraft-msg').textContent = i18n.error + ' ' + (err && err.message ? err.message : '');
+				});
+			});
+		}
+		if ($('mvp-updraft-backup')) {
+			$('mvp-updraft-backup').addEventListener('click', function (e) {
+				var b = e.target;
+				b.disabled = true;
+				post('mvp_updraft_backup', {}).then(function (d) {
+					$('mvp-updraft-backup-msg').textContent = d.running ? i18n.backupRunning : i18n.backupStarted;
+					setTimeout(function () { b.disabled = false; }, 5000);
+				}).catch(function (err) {
+					b.disabled = false;
+					$('mvp-updraft-backup-msg').textContent = i18n.error + ' ' + (err && err.message ? err.message : '');
 				});
 			});
 		}

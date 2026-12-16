@@ -22,8 +22,10 @@ class MVP_Admin {
 		add_action( 'wp_ajax_mvp_action', array( $this, 'ajax_action' ) );
 		add_action( 'wp_ajax_mvp_log', array( $this, 'ajax_log' ) );
 		add_action( 'wp_ajax_mvp_updraft', array( $this, 'ajax_updraft' ) );
+		add_action( 'wp_ajax_mvp_updraft_backup', array( $this, 'ajax_updraft_backup' ) );
 		add_action( 'wp_ajax_mvp_settings', array( $this, 'ajax_settings' ) );
 		add_action( 'admin_post_mvp_export', array( $this, 'export_csv' ) );
+		add_action( 'admin_post_mvp_download', array( $this, 'download_zip' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( MVP_FILE ), array( $this, 'action_links' ) );
 	}
 
@@ -75,6 +77,7 @@ class MVP_Admin {
 				'exportUrl'   => admin_url( 'admin-post.php' ),
 				'nonce'       => wp_create_nonce( 'mvp_nonce' ),
 				'exportNonce' => wp_create_nonce( 'mvp_export' ),
+				'downloadNonce' => wp_create_nonce( 'mvp_download' ),
 				'hasResults'  => ! empty( $state['finished'] ),
 				'i18n'        => array(
 					'running'      => __( 'Scan running …', 'wp-media-usage-checker' ),
@@ -93,6 +96,14 @@ class MVP_Admin {
 					'confirmPurge' => __( 'Permanently delete the selected media? This cannot be undone.', 'wp-media-usage-checker' ),
 					'result'       => __( 'Done: %1$s, failed: %2$s', 'wp-media-usage-checker' ),
 					'updraftOn'    => __( 'The quarantine folder is now excluded from UpdraftPlus backups.', 'wp-media-usage-checker' ),
+					'backupStarted' => __( 'The uploads backup was started in the background. Progress and result are shown on the UpdraftPlus page.', 'wp-media-usage-checker' ),
+					'backupRunning' => __( 'An uploads backup was already started a short while ago.', 'wp-media-usage-checker' ),
+					'dlConfirm'    => __( 'First download the selected media as a ZIP file and then delete them permanently? After the download has started you will be asked once more before anything is deleted.', 'wp-media-usage-checker' ),
+					'dlDelete'     => __( 'The download has started. Once the ZIP file has been saved completely, the selected media can be deleted permanently now. This cannot be undone. Delete now?', 'wp-media-usage-checker' ),
+					'dlFailed'     => __( 'The download did not start. Nothing was deleted.', 'wp-media-usage-checker' ),
+					'dlWaiting'    => __( 'Creating the ZIP file …', 'wp-media-usage-checker' ),
+					'dlTooMany'    => __( 'Too many media selected for one download (maximum 500).', 'wp-media-usage-checker' ),
+					'purgeHint'    => self::updraft_active() ? __( 'UpdraftPlus is installed: before deleting, make sure a current backup of the uploads folder exists (button “Back up uploads folder now” in the backup section).', 'wp-media-usage-checker' ) : '',
 					'updraftOff'   => __( 'The quarantine folder is part of the UpdraftPlus backups again.', 'wp-media-usage-checker' ),
 					'selected'     => __( '%1$s of %2$s selected', 'wp-media-usage-checker' ),
 					'confirmHits'  => __( 'Warning: according to the access log, at least one selected medium was still requested. Move to quarantine anyway?', 'wp-media-usage-checker' ),
@@ -197,6 +208,12 @@ class MVP_Admin {
 				</label>
 				<span id="mvp-updraft-msg" class="description"></span>
 				</p>
+				<p>
+				<button type="button" class="button" id="mvp-updraft-backup"><?php esc_html_e( 'Back up uploads folder now (UpdraftPlus)', 'wp-media-usage-checker' ); ?></button>
+				<a class="button-link" href="<?php echo esc_url( admin_url( 'options-general.php?page=updraftplus' ) ); ?>"><?php esc_html_e( 'Open UpdraftPlus', 'wp-media-usage-checker' ); ?></a>
+				<span id="mvp-updraft-backup-msg" class="description"></span>
+				</p>
+				<p class="description"><?php esc_html_e( 'Recommended before permanently deleting media. Starts a backup of the uploads folder only (no database, plugins or themes) with your UpdraftPlus storage settings.', 'wp-media-usage-checker' ); ?></p>
 				<p class="description"><?php esc_html_e( 'Adds “mvp-quarantine” to the uploads exclusion list. Note: files in quarantine are then not included in new backups. If you still want them backed up, leave the box unchecked until after the final deletion.', 'wp-media-usage-checker' ); ?></p>
 				</div>
 				<?php endif; ?>
@@ -264,6 +281,7 @@ class MVP_Admin {
 					<button type="button" class="button" id="mvp-b-move" data-op="quarantine"><?php esc_html_e( 'Move selection to quarantine', 'wp-media-usage-checker' ); ?></button>
 					<button type="button" class="button" id="mvp-b-restore" data-op="restore"><?php esc_html_e( 'Restore selection', 'wp-media-usage-checker' ); ?></button>
 					<button type="button" class="button button-link-delete" id="mvp-b-purge" data-op="purge"><?php esc_html_e( 'Delete selection permanently', 'wp-media-usage-checker' ); ?></button>
+					<button type="button" class="button button-link-delete" id="mvp-b-dlpurge"><?php esc_html_e( 'Download, then delete permanently', 'wp-media-usage-checker' ); ?></button>
 					<button type="button" class="button button-link-delete" id="mvp-b-drop" style="display:none"><?php esc_html_e( 'Delete entries that cannot be moved', 'wp-media-usage-checker' ); ?> (<span id="mvp-drop-n">0</span>)</button>
 					<span id="mvp-sel-info" class="description"></span> <span id="mvp-bulk-msg" class="description"></span>
 				</div>
@@ -471,6 +489,33 @@ class MVP_Admin {
 		}
 		update_option( self::UPDRAFT_OPT, implode( ',', $list ) );
 		wp_send_json_success( array( 'on' => self::updraft_excluded() ) );
+	}
+
+	const BACKUP_HOOK = 'mvp_updraft_backup_run';
+
+	/** Schedules an UpdraftPlus backup of the uploads folder (runs in WP-Cron). */
+	public function ajax_updraft_backup() {
+		$this->guard();
+		if ( ! self::updraft_active() ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'wp-media-usage-checker' ) ), 400 );
+		}
+		if ( get_transient( 'mvp_backup_lock' ) ) {
+			wp_send_json_success( array( 'running' => true ) );
+		}
+		set_transient( 'mvp_backup_lock', 1, 10 * MINUTE_IN_SECONDS );
+		wp_schedule_single_event( time(), self::BACKUP_HOOK );
+		if ( function_exists( 'spawn_cron' ) ) {
+			spawn_cron();
+		}
+		wp_send_json_success( array( 'running' => false ) );
+	}
+
+	/** Cron handler: backup of the "uploads" entity only (no database). */
+	public static function run_updraft_backup() {
+		global $updraftplus;
+		if ( is_object( $updraftplus ) && is_callable( array( $updraftplus, 'boot_backup' ) ) ) {
+			$updraftplus->boot_backup( true, false, array( 'uploads' ) );
+		}
 	}
 
 	/**
@@ -1143,6 +1188,63 @@ private function render_row( $id, $file, $ref, $quarantined = null, $logdata = n
 	/* ------------------------------------------------------------------ */
 	/* CSV-Export                                                          */
 	/* ------------------------------------------------------------------ */
+
+	/**
+	 * ZIP download of selected media in quarantine (POST from the admin page).
+	 * Sets a cookie "mvp_dl_<token>" as soon as the file is sent, so the page knows the download has begun.
+	 */
+	public function download_zip() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Insufficient permissions.', 'wp-media-usage-checker' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'mvp_download' );
+
+		if ( ! class_exists( 'ZipArchive' ) ) {
+			wp_die( esc_html__( 'ZIP support (ZipArchive) is not available on this server.', 'wp-media-usage-checker' ) );
+		}
+
+		$ids = isset( $_POST['ids'] ) ? array_filter( array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) ) : array();
+		$ids = array_slice( array_values( array_unique( $ids ) ), 0, 500 );
+		$tok = isset( $_POST['token'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', (string) wp_unslash( $_POST['token'] ) ) : '';
+
+		$files = MVP_Quarantine::download_files( $ids );
+		if ( ! $files ) {
+			wp_die( esc_html__( 'No files found in quarantine for the selection.', 'wp-media-usage-checker' ) );
+		}
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+		wp_raise_memory_limit( 'admin' );
+
+		$tmp = wp_tempnam( 'mvp-media.zip' );
+		$zip = new ZipArchive();
+		if ( ! $tmp || true !== $zip->open( $tmp, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
+			wp_die( esc_html__( 'Could not create the ZIP file.', 'wp-media-usage-checker' ) );
+		}
+		foreach ( $files as $rel => $abs ) {
+			$zip->addFile( $abs, $rel );
+		}
+		$ok = $zip->close();
+		if ( ! $ok || ! is_file( $tmp ) ) {
+			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
+			wp_die( esc_html__( 'Could not create the ZIP file.', 'wp-media-usage-checker' ) );
+		}
+
+		while ( ob_get_level() ) {
+			ob_end_clean();
+		}
+		if ( '' !== $tok ) {
+			setcookie( 'mvp_dl_' . $tok, '1', time() + 300, '/' );
+		}
+		nocache_headers();
+		header( 'Content-Type: application/zip' );
+		header( 'Content-Disposition: attachment; filename="media-usage-checker-' . gmdate( 'Ymd-His' ) . '.zip"' );
+		header( 'Content-Length: ' . filesize( $tmp ) );
+		readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
+		exit;
+	}
 
 	public function export_csv() {
 		if ( ! current_user_can( 'manage_options' ) ) {

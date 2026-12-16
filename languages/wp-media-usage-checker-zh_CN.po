@@ -584,3 +584,63 @@ msgstr "前端:"
 
 msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr "前端扫描:%1$s 个页面、%2$s 个样式表、%3$s 个失败请求"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "立即备份 uploads 文件夹(UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "打开 UpdraftPlus"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr "建议在永久删除媒体之前执行。使用您的 UpdraftPlus 存储设置,仅备份 uploads 文件夹(不含数据库、插件和主题)。"
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr "uploads 备份已在后台启动。进度和结果可在 UpdraftPlus 页面查看。"
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "不久前已启动过 uploads 备份。"
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"已安装 UpdraftPlus:删除之前,请确认已有最新的 uploads 文件夹备份(备份区域中的“立即备份 uploads 文件夹”按钮)。"
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr "先将所选媒体下载为 ZIP 文件,然后永久删除?下载开始后,在删除任何内容之前会再次询问您。"
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr "下载已开始。ZIP 文件完整保存后,现在可以永久删除所选媒体。此操作无法撤销。现在删除?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "下载未启动。未删除任何内容。"
+
+msgid "Creating the ZIP file …"
+msgstr "正在创建 ZIP 文件 …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr "一次下载选择的媒体过多(最多 500 个)。"
+
+msgid "Download, then delete permanently"
+msgstr "下载后永久删除"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr "此服务器不支持 ZIP(ZipArchive)。"
+
+msgid "No files found in quarantine for the selection."
+msgstr "在隔离区中未找到所选内容对应的文件。"
+
+msgid "Could not create the ZIP file."
+msgstr "无法创建 ZIP 文件。"

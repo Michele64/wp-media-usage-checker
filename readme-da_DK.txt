@@ -4,7 +4,7 @@ Tags: medier, ubrugte medier, oprydning, mediebibliotek, karantæne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Viser alle medier, der ikke er knyttet til et indlæg, og hvor hver fil stadig b
 3. Hvis du opgraderer fra den gamle mappe medien-verwendungspruefer, skal du først deaktivere og slette den version; indstillinger og karantæne bevares.
 
 == Changelog ==
+
+= 1.11.0 =
+* Ny knap “Download, og slet derefter permanent” i karantænevisningen: pakker de markerede medier (originaler, størrelser og sikkerhedskopier) i en ZIP-fil, starter downloadet og spørger igen, før der slettes.
+
+= 1.10.1 =
+* Før medier slettes permanent, minder en note om at tage en uploads-sikkerhedskopi, hvis UpdraftPlus er installeret.
+
+= 1.10.0 =
+* Hvis UpdraftPlus er aktivt, starter en ny knap en sikkerhedskopi af kun uploads-mappen (anbefales før medier slettes permanent). Den kører i baggrunden via WP-Cron med dine UpdraftPlus-lagerindstillinger; et link åbner UpdraftPlus-siden.
 
 = 1.9.0 =
 * Valgfri frontend-scanning: henter alle offentlige indholdstyper, term-/forfatter-/datoarkiver og de stylesheets, der findes dér (inkl. @import), og gennemsøger det gengivne output efter medier. Finder medier, der kun bruges i tema- eller plugin-output. Den automatiske oprydning gentager frontend-scanningen, hvis den seneste manuelle scanning brugte den.

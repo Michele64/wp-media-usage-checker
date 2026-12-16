@@ -648,3 +648,76 @@ msgstr "Frontend:"
 msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr ""
 "Frontend-scan: %1$s pagina’s, %2$s stylesheets, %3$s mislukte verzoeken"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "Uploads-map nu back-uppen (UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "UpdraftPlus openen"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+"Aanbevolen vóór het definitief verwijderen van media. Start een back-up van "
+"alleen de uploads-map (zonder database, plugins en thema’s) met je "
+"UpdraftPlus-opslaginstellingen."
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr ""
+"De uploads-back-up is op de achtergrond gestart. Voortgang en resultaat zie "
+"je op de UpdraftPlus-pagina."
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "Er is zojuist al een uploads-back-up gestart."
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"UpdraftPlus is geïnstalleerd: zorg er vóór het verwijderen voor dat er een "
+"actuele back-up van de uploads-map bestaat (knop “Uploads-map nu back-uppen”"
+" in het back-upgedeelte)."
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+"De geselecteerde media eerst als ZIP-bestand downloaden en daarna definitief"
+" verwijderen? Nadat de download is gestart, word je nog een keer gevraagd "
+"voordat er iets wordt verwijderd."
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+"De download is gestart. Zodra het ZIP-bestand volledig is opgeslagen, kunnen"
+" de geselecteerde media nu definitief worden verwijderd. Dit kan niet "
+"ongedaan worden gemaakt. Nu verwijderen?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "De download is niet gestart. Er is niets verwijderd."
+
+msgid "Creating the ZIP file …"
+msgstr "ZIP-bestand wordt gemaakt …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr "Te veel media geselecteerd voor één download (maximaal 500)."
+
+msgid "Download, then delete permanently"
+msgstr "Downloaden, daarna definitief verwijderen"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr "ZIP-ondersteuning (ZipArchive) is niet beschikbaar op deze server."
+
+msgid "No files found in quarantine for the selection."
+msgstr "Voor de selectie zijn geen bestanden in quarantaine gevonden."
+
+msgid "Could not create the ZIP file."
+msgstr "Het ZIP-bestand kon niet worden gemaakt."

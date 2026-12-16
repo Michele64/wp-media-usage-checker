@@ -4,7 +4,7 @@ Tags: media, unused media, cleanup, media library, quarantine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Lists all media that are not attached to a post and shows where each file is sti
 3. If you upgrade from the old folder medien-verwendungspruefer, deactivate and delete that version first; settings and quarantine are kept.
 
 == Changelog ==
+
+= 1.11.0 =
+* New “Download, then delete permanently” button in the quarantine view: packs the selected media (originals, sizes and backups) into a ZIP, starts the download and asks once more before deleting.
+
+= 1.10.1 =
+* Before permanently deleting media, a hint reminds you to create an uploads backup first if UpdraftPlus is installed.
+
+= 1.10.0 =
+* If UpdraftPlus is active, a new button starts a backup of the uploads folder only (recommended before permanently deleting media). It runs in the background via WP-Cron with your UpdraftPlus storage settings; a link opens the UpdraftPlus page.
 
 = 1.9.0 =
 * Optional frontend scan: fetches all public post types, term/author/date archives and the stylesheets found there (including @import) and searches the rendered output for media. Finds media used only by theme or plugin output. The automatic cleanup repeats the frontend scan if the last manual scan used it.

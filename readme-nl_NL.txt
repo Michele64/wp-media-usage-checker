@@ -4,7 +4,7 @@ Tags: media, ongebruikte media, opschonen, mediabibliotheek, quarantaine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Toont alle media die niet aan een bericht zijn gekoppeld en laat per bestand zie
 3. Bij de overstap van de oude map medien-verwendungspruefer eerst de oude versie deactiveren en verwijderen; instellingen en quarantaine blijven behouden.
 
 == Changelog ==
+
+= 1.11.0 =
+* Nieuwe knop “Downloaden, daarna definitief verwijderen” in de quarantaineweergave: verpakt de geselecteerde media (originelen, formaten en back-ups) in een ZIP-bestand, start de download en vraagt nog eens om bevestiging voordat er wordt verwijderd.
+
+= 1.10.1 =
+* Vóór het definitief verwijderen van media herinnert een melding aan een uploads-back-up als UpdraftPlus is geïnstalleerd.
+
+= 1.10.0 =
+* Als UpdraftPlus actief is, start een nieuwe knop een back-up van alleen de uploads-map (aanbevolen vóór het definitief verwijderen van media). Hij draait op de achtergrond via WP-Cron met je UpdraftPlus-opslaginstellingen; een link opent de UpdraftPlus-pagina.
 
 = 1.9.0 =
 * Optionele frontend-scan: haalt alle openbare berichttypen, term-/auteur-/datumarchieven en de daar gevonden stylesheets (incl. @import) op en doorzoekt de gerenderde uitvoer op media. Vindt media die alleen via thema- of plugin-uitvoer worden gebruikt. De automatische opschoning herhaalt de frontend-scan als de laatste handmatige scan die gebruikte.

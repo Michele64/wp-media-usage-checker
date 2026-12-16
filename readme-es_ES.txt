@@ -4,7 +4,7 @@ Tags: medios, medios sin usar, limpieza, biblioteca de medios, cuarentena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Lista todos los medios sin asignar a una entrada y muestra, para cada archivo, d
 3. Al cambiar desde la carpeta antigua medien-verwendungspruefer, desactiva y elimina antes la versión antigua; los ajustes y la cuarentena se conservan.
 
 == Changelog ==
+
+= 1.11.0 =
+* Nuevo botón «Descargar y luego eliminar permanentemente» en la vista de cuarentena: empaqueta los medios seleccionados (originales, tamaños y copias) en un ZIP, inicia la descarga y pregunta una vez más antes de eliminar.
+
+= 1.10.1 =
+* Antes de eliminar medios de forma permanente, un aviso recuerda crear una copia de uploads si UpdraftPlus está instalado.
+
+= 1.10.0 =
+* Si UpdraftPlus está activo, un nuevo botón inicia una copia solo de la carpeta uploads (recomendado antes de eliminar medios de forma permanente). Se ejecuta en segundo plano mediante WP-Cron con tus ajustes de almacenamiento de UpdraftPlus; un enlace abre la página de UpdraftPlus.
 
 = 1.9.0 =
 * Análisis opcional del frontend: obtiene todos los tipos de contenido públicos, los archivos de términos/autores/fechas y las hojas de estilo encontradas (incl. @import) y busca medios en la salida renderizada. Encuentra medios usados solo por la salida del tema o de plugins. La limpieza automática repite el análisis del frontend si el último análisis manual lo usó.

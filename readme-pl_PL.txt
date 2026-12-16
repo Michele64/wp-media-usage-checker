@@ -4,7 +4,7 @@ Tags: media, nieużywane media, czyszczenie, biblioteka mediów, kwarantanna
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ Wyświetla wszystkie multimedia niepowiązane z żadnym wpisem i pokazuje dla ka
 3. Przy przejściu ze starego folderu medien-verwendungspruefer najpierw dezaktywuj i usuń starą wersję; ustawienia i kwarantanna zostaną zachowane.
 
 == Changelog ==
+
+= 1.11.0 =
+* Nowy przycisk „Pobierz, a następnie trwale usuń” w widoku kwarantanny: pakuje zaznaczone media (oryginały, rozmiary i kopie) do pliku ZIP, rozpoczyna pobieranie i przed usunięciem pyta jeszcze raz.
+
+= 1.10.1 =
+* Przed trwałym usunięciem mediów komunikat przypomina o kopii zapasowej uploads, jeśli zainstalowano UpdraftPlus.
+
+= 1.10.0 =
+* Gdy UpdraftPlus jest aktywny, nowy przycisk uruchamia kopię zapasową samego folderu uploads (zalecane przed trwałym usunięciem mediów). Działa w tle przez WP-Cron z ustawieniami magazynu UpdraftPlus; link otwiera stronę UpdraftPlus.
 
 = 1.9.0 =
 * Opcjonalne skanowanie frontendu: pobiera wszystkie publiczne typy treści, archiwa terminów/autorów/dat oraz znalezione arkusze stylów (w tym @import) i przeszukuje wyrenderowane dane wyjściowe pod kątem mediów. Znajduje media używane tylko przez motyw lub wtyczki. Automatyczne czyszczenie powtarza skanowanie frontendu, jeśli korzystało z niego ostatnie skanowanie ręczne.

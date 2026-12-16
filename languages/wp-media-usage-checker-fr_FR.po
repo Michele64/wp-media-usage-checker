@@ -657,3 +657,78 @@ msgid "Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests"
 msgstr ""
 "Analyse du frontend : %1$s pages, %2$s feuilles de style, %3$s requêtes "
 "échouées"
+
+msgid "Back up uploads folder now (UpdraftPlus)"
+msgstr "Sauvegarder maintenant le dossier uploads (UpdraftPlus)"
+
+msgid "Open UpdraftPlus"
+msgstr "Ouvrir UpdraftPlus"
+
+msgid ""
+"Recommended before permanently deleting media. Starts a backup of the "
+"uploads folder only (no database, plugins or themes) with your UpdraftPlus "
+"storage settings."
+msgstr ""
+"Recommandé avant de supprimer définitivement des médias. Lance une "
+"sauvegarde du seul dossier uploads (sans base de données, extensions ni "
+"thèmes) avec vos réglages de stockage UpdraftPlus."
+
+msgid ""
+"The uploads backup was started in the background. Progress and result are "
+"shown on the UpdraftPlus page."
+msgstr ""
+"La sauvegarde du dossier uploads a été lancée en arrière-plan. La "
+"progression et le résultat sont visibles sur la page UpdraftPlus."
+
+msgid "An uploads backup was already started a short while ago."
+msgstr "Une sauvegarde du dossier uploads a déjà été lancée il y a peu."
+
+msgid ""
+"UpdraftPlus is installed: before deleting, make sure a current backup of the"
+" uploads folder exists (button “Back up uploads folder now” in the backup "
+"section)."
+msgstr ""
+"UpdraftPlus est installé : avant de supprimer, assurez-vous qu’une "
+"sauvegarde récente du dossier uploads existe (bouton « Sauvegarder "
+"maintenant le dossier uploads » dans la zone de sauvegarde)."
+
+msgid ""
+"First download the selected media as a ZIP file and then delete them "
+"permanently? After the download has started you will be asked once more "
+"before anything is deleted."
+msgstr ""
+"Télécharger d’abord les médias sélectionnés au format ZIP, puis les "
+"supprimer définitivement ? Une fois le téléchargement lancé, une nouvelle "
+"confirmation vous sera demandée avant toute suppression."
+
+msgid ""
+"The download has started. Once the ZIP file has been saved completely, the "
+"selected media can be deleted permanently now. This cannot be undone. Delete"
+" now?"
+msgstr ""
+"Le téléchargement a démarré. Une fois le fichier ZIP entièrement enregistré,"
+" les médias sélectionnés peuvent maintenant être supprimés définitivement. "
+"Cette action est irréversible. Supprimer maintenant ?"
+
+msgid "The download did not start. Nothing was deleted."
+msgstr "Le téléchargement n’a pas démarré. Rien n’a été supprimé."
+
+msgid "Creating the ZIP file …"
+msgstr "Création du fichier ZIP …"
+
+msgid "Too many media selected for one download (maximum 500)."
+msgstr ""
+"Trop de médias sélectionnés pour un seul téléchargement (maximum 500)."
+
+msgid "Download, then delete permanently"
+msgstr "Télécharger, puis supprimer définitivement"
+
+msgid "ZIP support (ZipArchive) is not available on this server."
+msgstr ""
+"La prise en charge du ZIP (ZipArchive) n’est pas disponible sur ce serveur."
+
+msgid "No files found in quarantine for the selection."
+msgstr "Aucun fichier trouvé en quarantaine pour la sélection."
+
+msgid "Could not create the ZIP file."
+msgstr "Impossible de créer le fichier ZIP."

@@ -1,6 +1,6 @@
 # Media Usage Checker
 
-**Version:** 1.9.0
+**Version:** 1.11.0
 
 WordPress plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Lists all media that are not attached to a post and shows **where each file is still used**. The **scan is strictly read-only**. Files are only changed on an explicit click: first into a **quarantine** (restorable), then optionally deleted permanently. Moving old, unused media can optionally run automatically (see “Access date”); nothing is ever deleted automatically.
 
@@ -44,9 +44,15 @@ Recommended workflow: **backup → scan → candidates to quarantine → test th
 
 Shows whether files are still requested – for example by podcast apps, newsletters or other sites. Download the access logs from your host (Apache/nginx combined format; `.log`, `.txt` or `.gz`), choose them under “Access log (optional)” and click “Analyze log”. The table gets a sortable, filterable “Requests” column. Logs are read **in the browser**; only aggregated rows (path, referrer host, bot yes/no, count, period) go to the server. No IP addresses, user agents or full referrer URLs are stored.
 
+**Download, then delete:** in the quarantine view this button packs the selected media (originals, sizes, backups) into a ZIP (max. 500 per download, needs the PHP `zip` extension), starts the download and asks once more before permanently deleting. If the download does not start, nothing is deleted.
+
 ## Non-movable media
 
 Two kinds of candidates cannot be selected and are skipped by “Select all” and by the automatic run: **duplicate of #X** (the same file belongs to an entry that is attached or used) and **file missing** (the entry exists, the file does not). *Delete entry only* (per row) or *Delete non-movable entries (N)* removes just the library entry; for duplicates the shared file is kept. This is permanent (no quarantine step).
+
+## UpdraftPlus
+
+If UpdraftPlus is active, the result area offers a button that starts a backup of the **uploads folder only** (recommended before permanently deleting media). It runs in the background via WP-Cron with your UpdraftPlus storage settings; progress and result are shown by UpdraftPlus. You can also exclude the quarantine folder from UpdraftPlus backups there.
 
 ## Access date and automatic cleanup
 

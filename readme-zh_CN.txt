@@ -4,7 +4,7 @@ Tags: 媒体, 未使用媒体, 清理, 媒体库, 隔离
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 从旧文件夹 medien-verwendungspruefer 切换时,请先停用并删除旧版本;设置和隔离区会保留。
 
 == Changelog ==
+
+= 1.11.0 =
+* 隔离视图新增“下载后永久删除”按钮:将所选媒体(原图、各尺寸和备份)打包为 ZIP 并开始下载,在删除前再次确认。
+
+= 1.10.1 =
+* 如果已安装 UpdraftPlus,永久删除媒体前会提示先创建 uploads 备份。
+
+= 1.10.0 =
+* 启用 UpdraftPlus 时,新增按钮可仅备份 uploads 文件夹(建议在永久删除媒体前执行)。备份通过 WP-Cron 在后台按 UpdraftPlus 的存储设置运行,并提供链接打开 UpdraftPlus 页面。
 
 = 1.9.0 =
 * 新增可选的前端扫描:获取所有公开内容类型、分类/作者/日期归档以及其中的样式表(含 @import),并在渲染输出中查找媒体。可发现仅由主题或插件输出使用的媒体。如果上次手动扫描使用了前端扫描,自动清理也会重复执行。

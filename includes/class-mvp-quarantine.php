@@ -243,6 +243,37 @@ class MVP_Quarantine {
 		return $info['group'];
 	}
 
+	/**
+	 * Files of the quarantine groups of the given media, for the ZIP download.
+	 *
+	 * @param int[] $ids Attachment IDs (only those in quarantine count).
+	 * @return array rel. path => absolute path (existing files only).
+	 */
+	public static function download_files( array $ids ) {
+		$upload = wp_get_upload_dir();
+		$qbase  = untrailingslashit( $upload['basedir'] ) . '/' . self::DIR;
+		$seen   = array();
+		$out    = array();
+		foreach ( $ids as $id ) {
+			$info = self::group_info( (int) $id );
+			if ( ! $info || isset( $seen[ $info['primary'] ] ) ) {
+				continue;
+			}
+			$seen[ $info['primary'] ] = true;
+			foreach ( $info['files'] as $rel ) {
+				$rel = (string) $rel;
+				if ( ! self::safe_rel( $rel ) ) {
+					continue;
+				}
+				$abs = $qbase . '/' . $info['primary'] . '/' . $rel;
+				if ( is_file( $abs ) ) {
+					$out[ $rel ] = $abs;
+				}
+			}
+		}
+		return $out;
+	}
+
 	/* ------------------------------------------------------------------ */
 
 	/**

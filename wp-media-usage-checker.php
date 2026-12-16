@@ -3,7 +3,7 @@
  * Plugin Name:       Media Usage Checker
  * Plugin URI:        https://github.com/Michele64/wp-media-usage-checker
  * Description:       Lists unattached media and shows where they are used anyway (content, meta, options, Enfold). The scan is read-only; files can optionally be moved to quarantine, also automatically when the last access is more than X months ago; an access log shows whether media are still requested.
- * Version:           1.9.0
+ * Version:           1.11.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MVP_VERSION', '1.9.0' );
+define( 'MVP_VERSION', '1.11.0' );
 define( 'MVP_FILE', __FILE__ );
 define( 'MVP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MVP_URL', plugin_dir_url( __FILE__ ) );
@@ -179,6 +179,7 @@ add_action( 'plugins_loaded', 'mvp_boot' );
  */
 add_action( MVP_Auto::HOOK, array( 'MVP_Auto', 'run' ) );
 add_action( MVP_Auto::HOOK_STEP, array( 'MVP_Auto', 'step' ) );
+add_action( MVP_Admin::BACKUP_HOOK, array( 'MVP_Admin', 'run_updraft_backup' ) );
 register_activation_hook( __FILE__, array( 'MVP_Auto', 'reschedule' ) );
 register_deactivation_hook( __FILE__, array( 'MVP_Auto', 'unschedule' ) );
 
