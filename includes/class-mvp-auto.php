@@ -57,13 +57,17 @@ class MVP_Auto {
 			return;
 		}
 
+		// Include the frontend crawl if the last manual scan used it.
+		$old = get_option( MVP_Scanner::OPT_STATE, array() );
+
 		update_option(
 			self::OPT_PROGRESS,
 			array(
-				'phase'   => 'index',
-				'cursor'  => 0,
-				'max'     => 0,
-				'started' => time(),
+				'phase'    => 'index',
+				'cursor'   => 0,
+				'max'      => 0,
+				'started'  => time(),
+				'frontend' => empty( $old['flags']['frontend'] ) ? 0 : 1,
 			),
 			false
 		);
@@ -87,6 +91,7 @@ class MVP_Auto {
 		$flags = array(
 			'revisions' => 0,
 			'strict'    => 1,
+			'frontend'  => ! empty( $p['frontend'] ),
 		);
 		$start = microtime( true );
 

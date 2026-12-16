@@ -58,7 +58,7 @@
 	}
 
 	function step(phase, cursor, max, tries, flags) {
-		var payload = { phase: phase, cursor: cursor, max: max, revisions: flags.revisions, strict: flags.strict };
+		var payload = { phase: phase, cursor: cursor, max: max, revisions: flags.revisions, strict: flags.strict, frontend: flags.frontend };
 
 		post('mvp_scan', payload).then(function (d) {
 			progress(d);
@@ -81,7 +81,8 @@
 		if (running) { return; }
 		var flags = {
 			revisions: $('mvp-rev').checked ? 1 : 0,
-			strict: $('mvp-strict').checked ? 1 : 0
+			strict: $('mvp-strict').checked ? 1 : 0,
+			frontend: $('mvp-frontend').checked ? 1 : 0
 		};
 		$('mvp-bar').style.width = '0%';
 		$('mvp-label').textContent = '';

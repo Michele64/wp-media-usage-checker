@@ -4,7 +4,7 @@ Tags: mídia, mídia não utilizada, limpeza, biblioteca de mídia, quarentena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Lista todas as mídias sem vínculo com um post e mostra, para cada arquivo, ond
 3. Ao migrar da pasta antiga medien-verwendungspruefer, desative e exclua antes a versão antiga; as configurações e a quarentena são mantidas.
 
 == Changelog ==
+
+= 1.9.0 =
+* Análise opcional do frontend: busca todos os tipos de conteúdo públicos, arquivos de termos/autores/datas e as folhas de estilo encontradas (incl. @import) e procura mídias na saída renderizada. Encontra mídias usadas apenas pela saída do tema ou de plugins. A limpeza automática repete a análise do frontend se a última análise manual a usou.
 
 = 1.8.2 =
 * Traduções adicionadas: espanhol, português (Brasil), holandês, polonês, japonês e chinês (simplificado).

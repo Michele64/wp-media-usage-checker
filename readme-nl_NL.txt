@@ -4,7 +4,7 @@ Tags: media, ongebruikte media, opschonen, mediabibliotheek, quarantaine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Toont alle media die niet aan een bericht zijn gekoppeld en laat per bestand zie
 3. Bij de overstap van de oude map medien-verwendungspruefer eerst de oude versie deactiveren en verwijderen; instellingen en quarantaine blijven behouden.
 
 == Changelog ==
+
+= 1.9.0 =
+* Optionele frontend-scan: haalt alle openbare berichttypen, term-/auteur-/datumarchieven en de daar gevonden stylesheets (incl. @import) op en doorzoekt de gerenderde uitvoer op media. Vindt media die alleen via thema- of plugin-uitvoer worden gebruikt. De automatische opschoning herhaalt de frontend-scan als de laatste handmatige scan die gebruikte.
 
 = 1.8.2 =
 * Vertalingen toegevoegd: Spaans, Portugees (Brazilië), Nederlands, Pools, Japans en Chinees (vereenvoudigd).

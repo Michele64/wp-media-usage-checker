@@ -17,11 +17,12 @@ class MVP_Scanner {
 	const OPT_INDEX   = 'mvp_index';
 	const OPT_REFS    = 'mvp_refs';
 	const OPT_STATE   = 'mvp_state';
+	const OPT_QUEUE   = 'mvp_queue';
 	const TIME_BUDGET = 6.0;
 	const MAX_SOURCES = 12;
 
 	/** Order of the phases. */
-	private $phases = array( 'index', 'posts', 'postmeta', 'options', 'termmeta', 'usermeta', 'finish' );
+	private $phases = array( 'index', 'posts', 'postmeta', 'options', 'termmeta', 'usermeta', 'frontend', 'finish' );
 
 	/** id => relative file path (empty if unknown). */
 	private $index = array();
@@ -40,6 +41,7 @@ class MVP_Scanner {
 
 	private $revisions = false;
 	private $strict    = false;
+	private $frontend  = false;
 
 	/* ------------------------------------------------------------------ */
 	/* Public API                                                          */
@@ -66,6 +68,7 @@ class MVP_Scanner {
 		$state           = get_option( self::OPT_STATE, array() );
 		$this->revisions = ! empty( $state['flags']['revisions'] );
 		$this->strict    = ! empty( $state['flags']['strict'] );
+		$this->frontend  = ! empty( $state['flags']['frontend'] );
 
 		$idx = get_option( self::OPT_INDEX, array() );
 		$this->set_index( is_array( $idx ) ? $idx : array() );
@@ -88,6 +91,9 @@ class MVP_Scanner {
 				break;
 			case 'termmeta':
 				$res = $this->phase_termmeta( $cursor, $max );
+				break;
+			case 'frontend':
+				$res = $this->phase_frontend( $cursor, $max );
 				break;
 			default:
 				$res = $this->phase_usermeta( $cursor, $max );
@@ -203,6 +209,7 @@ class MVP_Scanner {
 
 		update_option( self::OPT_INDEX, $items, false );
 		update_option( self::OPT_REFS, array(), false );
+		delete_option( self::OPT_QUEUE );
 		update_option(
 			self::OPT_STATE,
 			array(
@@ -212,6 +219,7 @@ class MVP_Scanner {
 				'flags'    => array(
 					'revisions' => ! empty( $flags['revisions'] ),
 					'strict'    => ! empty( $flags['strict'] ),
+					'frontend'  => ! empty( $flags['frontend'] ),
 				),
 				'summary'  => array(),
 			),
@@ -356,6 +364,254 @@ class MVP_Scanner {
 		);
 	}
 
+	/**
+	 * Optional phase: fetches the rendered frontend (all public post types, term and
+	 * author archives, date archives) plus the stylesheets found there and searches the
+	 * output for media. Finds what only exists at render time (theme/plugin output).
+	 */
+	private function phase_frontend( $cursor, $max ) {
+		if ( ! $this->frontend ) {
+			return array(
+				'cursor' => 0,
+				'max'    => 0,
+				'done'   => true,
+			);
+		}
+
+		$queue = get_option( self::OPT_QUEUE, array() );
+		if ( 0 === $cursor || ! is_array( $queue ) || empty( $queue['q'] ) ) {
+			$queue = $this->build_queue();
+		}
+
+		$start = microtime( true );
+		$total = count( $queue['q'] );
+		$done  = false;
+
+		while ( microtime( true ) - $start < self::TIME_BUDGET ) {
+			if ( $cursor >= count( $queue['q'] ) ) {
+				$done = true;
+				break;
+			}
+			$this->crawl_entry( (string) $queue['q'][ $cursor ], $queue );
+			++$cursor;
+		}
+		$total = count( $queue['q'] );
+		if ( ! $done && $cursor >= $total ) {
+			$done = true;
+		}
+
+		update_option( self::OPT_QUEUE, $queue, false );
+
+		return array(
+			'cursor' => $cursor,
+			'max'    => $total,
+			'done'   => $done,
+		);
+	}
+
+	/**
+	 * List of everything to fetch: entries "p:ID" (post), "t:taxonomy:ID" (term),
+	 * "a:post_type" (archive) and "u:URL". Permalinks are resolved lazily.
+	 */
+	private function build_queue() {
+		global $wpdb;
+
+		$q = array( 'u:' . home_url( '/' ) );
+
+		$types = array_values( array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment' ) ) );
+		if ( $types ) {
+			$in  = implode( ',', array_fill( 0, count( $types ), '%s' ) );
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type IN ($in) ORDER BY ID ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$types
+				)
+			);
+			foreach ( (array) $ids as $id ) {
+				$q[] = 'p:' . (int) $id;
+			}
+
+			foreach ( $types as $pt ) {
+				if ( get_post_type_archive_link( $pt ) ) {
+					$q[] = 'a:' . $pt;
+				}
+			}
+
+			// Month archives.
+			$months = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT DISTINCT YEAR(post_date) AS y, MONTH(post_date) AS m FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in) ORDER BY y DESC, m DESC LIMIT 600", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$types
+				)
+			);
+			foreach ( (array) $months as $r ) {
+				$link = get_month_link( (int) $r->y, (int) $r->m );
+				if ( $link ) {
+					$q[] = 'u:' . $link;
+				}
+			}
+
+			// Authors.
+			$authors = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT post_author FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$types
+				)
+			);
+			foreach ( (array) $authors as $aid ) {
+				$link = get_author_posts_url( (int) $aid );
+				if ( $link ) {
+					$q[] = 'u:' . $link;
+				}
+			}
+		}
+
+		// Term archives of all public taxonomies.
+		foreach ( get_taxonomies( array( 'public' => true ) ) as $tax ) {
+			$terms = get_terms(
+				array(
+					'taxonomy'   => $tax,
+					'hide_empty' => true,
+					'fields'     => 'ids',
+				)
+			);
+			if ( is_wp_error( $terms ) ) {
+				continue;
+			}
+			foreach ( $terms as $tid ) {
+				$q[] = 't:' . $tax . ':' . (int) $tid;
+			}
+		}
+
+		$q = array_values( array_unique( $q ) );
+
+		return array(
+			'q'    => $q,
+			'seen' => array(),
+			'stat' => array(
+				'pages'  => 0,
+				'css'    => 0,
+				'errors' => 0,
+			),
+		);
+	}
+
+	private function crawl_entry( $entry, array &$queue ) {
+		$url = '';
+		$css = false;
+
+		if ( 0 === strpos( $entry, 'p:' ) ) {
+			$url = (string) get_permalink( (int) substr( $entry, 2 ) );
+		} elseif ( 0 === strpos( $entry, 't:' ) ) {
+			$part = explode( ':', $entry, 3 );
+			if ( 3 === count( $part ) ) {
+				$link = get_term_link( (int) $part[2], $part[1] );
+				$url  = is_wp_error( $link ) ? '' : (string) $link;
+			}
+		} elseif ( 0 === strpos( $entry, 'a:' ) ) {
+			$url = (string) get_post_type_archive_link( substr( $entry, 2 ) );
+		} elseif ( 0 === strpos( $entry, 'c:' ) ) {
+			$url = substr( $entry, 2 );
+			$css = true;
+		} elseif ( 0 === strpos( $entry, 'u:' ) ) {
+			$url = substr( $entry, 2 );
+		}
+
+		if ( '' === $url || ! $this->is_local_url( $url ) ) {
+			return;
+		}
+
+		$args = apply_filters(
+			'mvp_frontend_request_args',
+			array(
+				'timeout'             => 10,
+				'redirection'         => 3,
+				'sslverify'           => apply_filters( 'https_local_ssl_verify', false ),
+				'user-agent'          => 'MediaUsageChecker/' . MVP_VERSION,
+				'limit_response_size' => 5 * MB_IN_BYTES,
+				'headers'             => array( 'Cache-Control' => 'no-cache' ),
+			),
+			$url
+		);
+
+		$resp = wp_remote_get( $url, $args );
+		if ( is_wp_error( $resp ) || 200 !== (int) wp_remote_retrieve_response_code( $resp ) ) {
+			++$queue['stat']['errors'];
+			return;
+		}
+		$body = (string) wp_remote_retrieve_body( $resp );
+		if ( '' === $body ) {
+			return;
+		}
+
+		$path  = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$label = 'w:' . ( '' === $path ? '/' : $path );
+
+		$this->scan_text( $body, $label, true );
+
+		if ( $css ) {
+			++$queue['stat']['css'];
+			if ( false !== stripos( $body, '@import' ) && preg_match_all( '~@import\s+(?:url\(\s*)?["\']?([^"\')\s;]+)~i', $body, $m ) ) {
+				foreach ( $m[1] as $ref ) {
+					$this->queue_css( $this->absolute_url( $ref, $url ), $queue );
+				}
+			}
+			return;
+		}
+
+		++$queue['stat']['pages'];
+		if ( false !== stripos( $body, 'stylesheet' ) && preg_match_all( '~<link\b[^>]*>~i', $body, $tags ) ) {
+			foreach ( $tags[0] as $tag ) {
+				if ( preg_match( '~\brel\s*=\s*["\']?[^"\'>]*stylesheet~i', $tag ) && preg_match( '~\bhref\s*=\s*["\']([^"\']+)["\']~i', $tag, $h ) ) {
+					$this->queue_css( $this->absolute_url( html_entity_decode( $h[1] ), $url ), $queue );
+				}
+			}
+		}
+	}
+
+	private function queue_css( $url, array &$queue ) {
+		if ( '' === $url || ! $this->is_local_url( $url ) ) {
+			return;
+		}
+		$key = preg_replace( '~[?#].*$~', '', $url );
+		if ( isset( $queue['seen'][ $key ] ) ) {
+			return;
+		}
+		$queue['seen'][ $key ] = 1;
+		$queue['q'][]          = 'c:' . $url;
+	}
+
+	private function absolute_url( $ref, $base ) {
+		$ref = trim( (string) $ref );
+		if ( '' === $ref || 0 === strpos( $ref, 'data:' ) ) {
+			return '';
+		}
+		if ( 0 === strpos( $ref, '//' ) ) {
+			return set_url_scheme( $ref, wp_parse_url( $base, PHP_URL_SCHEME ) );
+		}
+		if ( preg_match( '~^https?://~i', $ref ) ) {
+			return $ref;
+		}
+		$p = wp_parse_url( $base );
+		if ( empty( $p['scheme'] ) || empty( $p['host'] ) ) {
+			return '';
+		}
+		$origin = $p['scheme'] . '://' . $p['host'] . ( isset( $p['port'] ) ? ':' . $p['port'] : '' );
+		if ( '/' === $ref[0] ) {
+			return $origin . $ref;
+		}
+		$dir = isset( $p['path'] ) ? preg_replace( '~/[^/]*$~', '/', $p['path'] ) : '/';
+		return $origin . $dir . $ref;
+	}
+
+	/** Only fetch URLs of this site (no external hosts). */
+	private function is_local_url( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$own  = wp_parse_url( home_url(), PHP_URL_HOST );
+		$ok   = $host && $own && 0 === strcasecmp( $host, $own );
+		return (bool) apply_filters( 'mvp_frontend_is_local_url', $ok, $url );
+	}
+
 	private function phase_finish( $state ) {
 		$upload = wp_get_upload_dir();
 		$base   = $upload['basedir'];
@@ -378,7 +634,11 @@ class MVP_Scanner {
 			}
 		}
 
+		$queue = get_option( self::OPT_QUEUE, array() );
+		delete_option( self::OPT_QUEUE );
+
 		$state['finished'] = time();
+		$state['frontend'] = ( $this->frontend && is_array( $queue ) && isset( $queue['stat'] ) ) ? $queue['stat'] : array();
 		$state['summary']  = array(
 			'total'  => $total,
 			'used'   => $used,
@@ -461,6 +721,8 @@ class MVP_Scanner {
 				return __( 'Scanning category and term metadata …', 'wp-media-usage-checker' );
 			case 'usermeta':
 				return __( 'Scanning user metadata …', 'wp-media-usage-checker' );
+			case 'frontend':
+				return __( 'Scanning the frontend (rendered pages and stylesheets) …', 'wp-media-usage-checker' );
 			default:
 				return __( 'Finishing …', 'wp-media-usage-checker' );
 		}
@@ -508,7 +770,7 @@ class MVP_Scanner {
 	/**
 	 * Searches free text (content, shortcodes, JSON, CSS) for references.
 	 */
-	public function scan_text( $s, $label ) {
+	public function scan_text( $s, $label, $files_only = false ) {
 		if ( ! is_string( $s ) || strlen( $s ) < 3 ) {
 			return;
 		}
@@ -519,7 +781,7 @@ class MVP_Scanner {
 				$this->hit_id( (int) $n, $label );
 			}
 		}
-		if ( false !== strpos( $s, '"' ) ) {
+		if ( ! $files_only && false !== strpos( $s, '"' ) ) {
 			// Gutenberg/JSON: "id":123, "mediaId":"123"
 			if ( preg_match_all( '~"[A-Za-z_]*[iI][dD]"\s*:\s*"?(\d+)~', $s, $m ) ) {
 				foreach ( $m[1] as $n ) {
@@ -533,7 +795,7 @@ class MVP_Scanner {
 				}
 			}
 		}
-		if ( false !== strpos( $s, '=' ) && preg_match_all( '~\b([\w\-]++)\s*=\s*(["\'])([\d,\s]+)\2~', $s, $m, PREG_SET_ORDER ) ) {
+		if ( ! $files_only && false !== strpos( $s, '=' ) && preg_match_all( '~\b([\w\-]++)\s*=\s*(["\'])([\d,\s]+)\2~', $s, $m, PREG_SET_ORDER ) ) {
 			// Shortcode-Attribute (Enfold: attachment='123', WP: ids="1,2,3" …)
 			foreach ( $m as $hit ) {
 				if ( $this->key_hint( $hit[1] ) || preg_match( '/^(id|ids)$/i', $hit[1] ) ) {

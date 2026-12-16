@@ -1,6 +1,6 @@
 # Medien-Verwendungsprüfer (wp-media-usage-checker)
 
-**Version:** 1.8.2
+**Version:** 1.9.0
 
 WordPress-Plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Anzeigename englisch „Media Usage Checker“, auf Deutsch „Medien-Verwendungsprüfer“.
 
@@ -104,6 +104,13 @@ Beim Löschen des Plugins werden die gespeicherten Scan-Daten (`mvp_index`, `mvp
 - Neue Texte: Quelltexte Englisch, in `.pot`/`.po` ergänzen und zu `.mo` kompilieren (alle elf Sprachen).
 
 ## Versionsverlauf
+
+### 1.9.0 – 2026-12-16
+
+- Neu: optionaler **Frontend-Scan** (Checkbox „Auch das Frontend durchsuchen“). Neue Phase `frontend` im Scanner: ruft alle öffentlichen Beitragstypen (veröffentlicht, ohne Passwort), Term-, Autoren-, Monats- und Post-Type-Archive sowie die Startseite per `wp_remote_get` ab, liest die verlinkten Stylesheets (nur eigener Host, inkl. `@import`) und durchsucht die gerenderte Ausgabe nur nach Dateinamen und `wp-image-<ID>` (keine generische ID-Erkennung, um Fehltreffer durch Nutzer-/Term-IDs zu vermeiden). Treffer erscheinen als „Frontend: /pfad/“.
+- Die URL-Warteschlange liegt in der Option `mvp_queue` (wird nach dem Scan gelöscht); Permalinks werden erst beim Abruf aufgelöst. Filter: `mvp_frontend_request_args`, `mvp_frontend_is_local_url`.
+- Die automatische Bereinigung wiederholt den Frontend-Scan, wenn der letzte manuelle Scan ihn genutzt hat.
+- Grenzen: nur öffentlich sichtbare Inhalte, kein JavaScript-Rendering, Seiten hinter Login/Basic-Auth werden nicht erfasst (Fehlerzähler in der Zusammenfassung).
 
 ### 1.8.2 – 2026-12-14
 

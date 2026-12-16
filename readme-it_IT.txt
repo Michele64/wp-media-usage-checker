@@ -4,7 +4,7 @@ Tags: media, media inutilizzati, pulizia, libreria multimediale, quarantena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Elenca tutti i media non allegati a un articolo e mostra dove ogni file viene an
 3. Se passi dalla vecchia cartella medien-verwendungspruefer, disattiva ed elimina prima quella versione; impostazioni e quarantena vengono mantenute.
 
 == Changelog ==
+
+= 1.9.0 =
+* Scansione frontend opzionale: recupera tutti i tipi di contenuto pubblici, gli archivi di termini/autori/date e i fogli di stile trovati (incl. @import) e cerca i media nell’output renderizzato. Trova i media usati solo dall’output di tema o plugin. La pulizia automatica ripete la scansione frontend se l’ultima scansione manuale l’ha usata.
 
 = 1.8.2 =
 * Aggiunte traduzioni: spagnolo, portoghese (Brasile), olandese, polacco, giapponese e cinese (semplificato).

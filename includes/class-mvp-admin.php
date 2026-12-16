@@ -161,6 +161,11 @@ class MVP_Admin {
 						<input type="checkbox" id="mvp-strict" />
 						<?php esc_html_e( 'Strict mode: treat every number in metadata and options as a possible media ID (more matches, more false alarms)', 'wp-media-usage-checker' ); ?>
 					</label>
+					<br />
+					<label>
+						<input type="checkbox" id="mvp-frontend" />
+						<?php esc_html_e( 'Also scan the frontend: fetch all public pages, archives and their stylesheets (finds media used only by theme/plugin output; slower, only publicly visible content)', 'wp-media-usage-checker' ); ?>
+					</label>
 				</p>
 				<p>
 					<button type="button" class="button button-primary" id="mvp-start">
@@ -322,6 +327,7 @@ class MVP_Admin {
 		$flags  = array(
 			'revisions' => ! empty( $_POST['revisions'] ),
 			'strict'    => ! empty( $_POST['strict'] ),
+			'frontend'  => ! empty( $_POST['frontend'] ),
 		);
 
 		try {
@@ -797,11 +803,26 @@ if ( 'quarantine' !== $filter && ( '' !== $access || 'access' === $orderby ) ) {
 			__( 'Quarantine size', 'wp-media-usage-checker' )   => size_format( MVP_Quarantine::total_size(), 1 ),
 		);
 
+		$fe_note = '';
+		if ( ! empty( $state['frontend'] ) ) {
+			$fe      = $state['frontend'];
+			$fe_note = '<p class="description">' . esc_html(
+				sprintf(
+					/* translators: 1: pages, 2: stylesheets, 3: failed requests */
+					__( 'Frontend scan: %1$s pages, %2$s stylesheets, %3$s failed requests', 'wp-media-usage-checker' ),
+					number_format_i18n( (int) $fe['pages'] ),
+					number_format_i18n( (int) $fe['css'] ),
+					number_format_i18n( (int) $fe['errors'] )
+				)
+			) . '</p>';
+		}
+
 		$out = '<div class="mvp-cards">';
 		foreach ( $items as $label => $value ) {
 			$out .= '<div class="mvp-card"><strong>' . esc_html( $value ) . '</strong><span>' . esc_html( $label ) . '</span></div>';
 		}
 		$out .= '</div>';
+		$out .= $fe_note;
 
 		if ( $blocked ) {
 			/* translators: 1: number of duplicates, 2: number of entries without a file */
@@ -1104,6 +1125,10 @@ private function render_row( $id, $file, $ref, $quarantined = null, $logdata = n
 			$term = get_term( $oid );
 			$name = ( $term && ! is_wp_error( $term ) ) ? $term->name : '#' . $oid;
 			return esc_html__( 'Category/term:', 'wp-media-usage-checker' ) . ' ' . esc_html( $name ) . ' <span class="description">(<code>' . esc_html( $sub ) . '</code>)</span>';
+		}
+
+		if ( 'w' === $type ) {
+			return esc_html__( 'Frontend:', 'wp-media-usage-checker' ) . ' <code>' . esc_html( (string) substr( $label, 2 ) ) . '</code>';
 		}
 
 		if ( 'u' === $type ) {

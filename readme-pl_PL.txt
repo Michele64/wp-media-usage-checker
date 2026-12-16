@@ -4,7 +4,7 @@ Tags: media, nieużywane media, czyszczenie, biblioteka mediów, kwarantanna
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Wyświetla wszystkie multimedia niepowiązane z żadnym wpisem i pokazuje dla ka
 3. Przy przejściu ze starego folderu medien-verwendungspruefer najpierw dezaktywuj i usuń starą wersję; ustawienia i kwarantanna zostaną zachowane.
 
 == Changelog ==
+
+= 1.9.0 =
+* Opcjonalne skanowanie frontendu: pobiera wszystkie publiczne typy treści, archiwa terminów/autorów/dat oraz znalezione arkusze stylów (w tym @import) i przeszukuje wyrenderowane dane wyjściowe pod kątem mediów. Znajduje media używane tylko przez motyw lub wtyczki. Automatyczne czyszczenie powtarza skanowanie frontendu, jeśli korzystało z niego ostatnie skanowanie ręczne.
 
 = 1.8.2 =
 * Dodano tłumaczenia: hiszpański, portugalski (Brazylia), niderlandzki, polski, japoński i chiński (uproszczony).

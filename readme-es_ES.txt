@@ -4,7 +4,7 @@ Tags: medios, medios sin usar, limpieza, biblioteca de medios, cuarentena
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Lista todos los medios sin asignar a una entrada y muestra, para cada archivo, d
 3. Al cambiar desde la carpeta antigua medien-verwendungspruefer, desactiva y elimina antes la versión antigua; los ajustes y la cuarentena se conservan.
 
 == Changelog ==
+
+= 1.9.0 =
+* Análisis opcional del frontend: obtiene todos los tipos de contenido públicos, los archivos de términos/autores/fechas y las hojas de estilo encontradas (incl. @import) y busca medios en la salida renderizada. Encuentra medios usados solo por la salida del tema o de plugins. La limpieza automática repite el análisis del frontend si el último análisis manual lo usó.
 
 = 1.8.2 =
 * Traducciones añadidas: español, portugués (Brasil), neerlandés, polaco, japonés y chino (simplificado).

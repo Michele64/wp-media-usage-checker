@@ -1,6 +1,6 @@
 # Media Usage Checker
 
-**Version:** 1.8.2
+**Version:** 1.9.0
 
 WordPress plugin (PHP ≥ 7.4, WordPress ≥ 5.8). Lists all media that are not attached to a post and shows **where each file is still used**. The **scan is strictly read-only**. Files are only changed on an explicit click: first into a **quarantine** (restorable), then optionally deleted permanently. Moving old, unused media can optionally run automatically (see “Access date”); nothing is ever deleted automatically.
 
@@ -21,10 +21,13 @@ If you are upgrading from the old folder `medien-verwendungspruefer`, deactivate
 | Options | Enfold theme options, `theme_mods_*`, widgets, site icon, SEO plugins |
 | Term meta | category / product category images |
 | User meta | avatars |
+| Frontend (optional) | rendered output of all public pages, term/author/date/post-type archives and the stylesheets found there (incl. `@import`), so media used only by theme or plugin output are found; own host only, publicly visible content only, no JavaScript rendering |
 
 References are recognized by **file name/URL** (including size variants such as `-300x200`, `-scaled`, `@2x`, `image.jpg.webp`) and by **attachment ID** (`wp-image-123`, `"id":123`, `attachment='123'`, `ids="1,2,3"`, featured image and more).
 
 ## Limits
+
+The optional frontend scan (checkbox before the scan) fetches pages via HTTP, so it is slower and cannot see content behind a login or Basic Auth; failed requests are counted in the summary. Filters: `mvp_frontend_request_args`, `mvp_frontend_is_local_url`.
 
 “No usage found” is a **hint, not proof**. Not detected: references from theme/plugin files, from external sites, from newsletters, or files that exist only on the server. Always take a backup before deleting and check candidates on the frontend first. Matching by file name ignores the directory, so same-named files from different month folders both count as “used” (a false alarm in the safe direction).
 

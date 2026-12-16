@@ -12,6 +12,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'mvp_index' );
 delete_option( 'mvp_refs' );
 delete_option( 'mvp_state' );
+delete_option( 'mvp_queue' );
 delete_option( 'mvp_version' );
 delete_option( 'mvp_logstats' );
 delete_option( 'mvp_settings' );

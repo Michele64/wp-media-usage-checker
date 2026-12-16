@@ -4,7 +4,7 @@ Tags: medien, ungenutzte medien, aufräumen, mediathek, quarantäne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Listet alle Medien ohne Zuordnung zu einem Beitrag und zeigt pro Datei, wo sie t
 3. Beim Wechsel vom alten Ordner medien-verwendungspruefer die alte Version vorher deaktivieren und löschen; Einstellungen und Quarantäne bleiben erhalten.
 
 == Changelog ==
+
+= 1.9.0 =
+* Optionaler Frontend-Scan: ruft alle öffentlichen Beitragstypen, Kategorie-/Autoren-/Datumsarchive und die dort gefundenen Stylesheets (inkl. @import) ab und durchsucht die gerenderte Ausgabe nach Medien. Findet Medien, die nur über Theme- oder Plugin-Ausgabe eingebunden sind. Die automatische Bereinigung wiederholt den Frontend-Scan, wenn der letzte manuelle Scan ihn genutzt hat.
 
 = 1.8.2 =
 * Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht).

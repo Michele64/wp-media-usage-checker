@@ -4,7 +4,7 @@ Tags: メディア, 未使用メディア, クリーンアップ, メディア�
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 旧フォルダー medien-verwendungspruefer から切り替える場合は、先に旧バージョンを無効化して削除してください。設定と隔離は保持されます。
 
 == Changelog ==
+
+= 1.9.0 =
+* オプションのフロントエンドスキャンを追加: すべての公開投稿タイプ、タクソノミー/投稿者/日付アーカイブ、およびそこで見つかったスタイルシート(@import を含む)を取得し、レンダリング結果からメディアを検索します。テーマやプラグインの出力でのみ使われているメディアも検出できます。直近の手動スキャンで使用した場合、自動クリーンアップもフロントエンドスキャンを繰り返します。
 
 = 1.8.2 =
 * 翻訳を追加: スペイン語、ポルトガル語(ブラジル)、オランダ語、ポーランド語、日本語、中国語(簡体字)。

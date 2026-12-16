@@ -4,7 +4,7 @@ Tags: médias, médias inutilisés, nettoyage, médiathèque, quarantaine
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Liste tous les médias non rattachés à un article et montre où chaque fichier
 3. En cas de passage depuis l'ancien dossier medien-verwendungspruefer, désactivez et supprimez d'abord cette version ; les réglages et la quarantaine sont conservés.
 
 == Changelog ==
+
+= 1.9.0 =
+* Analyse du frontend optionnelle : récupère tous les types de contenu publics, les archives de termes/auteurs/dates et les feuilles de style trouvées (y compris @import) et recherche les médias dans le rendu. Trouve les médias utilisés uniquement par le thème ou les extensions. Le nettoyage automatique répète l’analyse du frontend si la dernière analyse manuelle l’a utilisée.
 
 = 1.8.2 =
 * Ajout de traductions : espagnol, portugais (Brésil), néerlandais, polonais, japonais et chinois (simplifié).

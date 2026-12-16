@@ -4,7 +4,7 @@ Tags: medier, ubrugte medier, oprydning, mediebibliotek, karantæne
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Viser alle medier, der ikke er knyttet til et indlæg, og hvor hver fil stadig b
 3. Hvis du opgraderer fra den gamle mappe medien-verwendungspruefer, skal du først deaktivere og slette den version; indstillinger og karantæne bevares.
 
 == Changelog ==
+
+= 1.9.0 =
+* Valgfri frontend-scanning: henter alle offentlige indholdstyper, term-/forfatter-/datoarkiver og de stylesheets, der findes dér (inkl. @import), og gennemsøger det gengivne output efter medier. Finder medier, der kun bruges i tema- eller plugin-output. Den automatiske oprydning gentager frontend-scanningen, hvis den seneste manuelle scanning brugte den.
 
 = 1.8.2 =
 * Tilføjet oversættelser: spansk, portugisisk (Brasilien), hollandsk, polsk, japansk og kinesisk (forenklet).

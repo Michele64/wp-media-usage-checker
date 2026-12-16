@@ -4,7 +4,7 @@ Tags: 媒体, 未使用媒体, 清理, 媒体库, 隔离
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 从旧文件夹 medien-verwendungspruefer 切换时,请先停用并删除旧版本;设置和隔离区会保留。
 
 == Changelog ==
+
+= 1.9.0 =
+* 新增可选的前端扫描:获取所有公开内容类型、分类/作者/日期归档以及其中的样式表(含 @import),并在渲染输出中查找媒体。可发现仅由主题或插件输出使用的媒体。如果上次手动扫描使用了前端扫描,自动清理也会重复执行。
 
 = 1.8.2 =
 * 新增翻译:西班牙语、葡萄牙语(巴西)、荷兰语、波兰语、日语和简体中文。
