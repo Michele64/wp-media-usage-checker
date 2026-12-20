@@ -2,11 +2,12 @@
 /**
  * Plugin Name:       Media Usage Checker
  * Plugin URI:        https://github.com/Michele64/wp-media-usage-checker
+ * Update URI:        https://github.com/Michele64/wp-media-usage-checker
  * Description:       Lists unattached media and shows where they are used anyway (content, meta, options, Enfold). The scan is read-only; files can optionally be moved to quarantine, also automatically when the last access is more than X months ago; an access log shows whether media are still requested.
  * Version:           1.11.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            Michele
+ * Author:            Michele Chesi
  * License:           GPL-2.0-or-later
  * Text Domain:       wp-media-usage-checker
  * Domain Path:       /languages

@@ -1,5 +1,5 @@
 === Media Usage Checker ===
-Contributors: michelechesi
+Contributors: Michele64
 Tags: media, ongebruikte media, opschonen, mediabibliotheek, quarantaine
 Requires at least: 5.8
 Tested up to: 7.2

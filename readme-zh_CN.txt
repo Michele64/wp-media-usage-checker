@@ -1,5 +1,5 @@
 === Media Usage Checker ===
-Contributors: michelechesi
+Contributors: Michele64
 Tags: 媒体, 未使用媒体, 清理, 媒体库, 隔离
 Requires at least: 5.8
 Tested up to: 7.2

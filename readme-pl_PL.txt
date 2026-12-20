@@ -1,5 +1,5 @@
 === Media Usage Checker ===
-Contributors: michelechesi
+Contributors: Michele64
 Tags: media, nieużywane media, czyszczenie, biblioteka mediów, kwarantanna
 Requires at least: 5.8
 Tested up to: 7.2

@@ -10,6 +10,6 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Zugangsdaten gehören nie ins Repo (z. B. WPHC_GITHUB_TOKEN)
+# Zugangsdaten gehören nie ins Repo (z. B. MVP_GITHUB_TOKEN)
 wp-config.php
 .env
